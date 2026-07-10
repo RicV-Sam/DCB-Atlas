@@ -22,7 +22,7 @@ export function CtaBanner({
   title,
   description,
   primaryLabel = 'Request Market Briefing',
-  primaryHref = 'mailto:briefings@dcbatlas.com?subject=Request%20Market%20Briefing',
+  primaryHref = 'mailto:vallaro@gmail.com?subject=Request%20Market%20Briefing',
   primaryTo,
   secondaryLabel = 'Browse Markets',
   secondaryHref,

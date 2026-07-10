@@ -35,13 +35,13 @@ const health = []
 const candidates = []
 for (const source of sources) {
   try {
-    const response = await fetch(source.url, { headers: { 'User-Agent': 'DCBAtlasSourceMonitor/1.0 (+mailto:briefings@dcbatlas.com)' }, redirect: 'follow' })
+    const response = await fetch(source.url, { headers: { 'User-Agent': 'DCBAtlasSourceMonitor/1.0 (+mailto:vallaro@gmail.com)' }, redirect: 'follow' })
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
     const html = await response.text()
     const feedUrl = discoverFeedUrl(html, source.url)
     let discovered = []
     if (feedUrl) {
-      const feedResponse = await fetch(feedUrl, { headers: { 'User-Agent': 'DCBAtlasSourceMonitor/1.0 (+mailto:briefings@dcbatlas.com)' } })
+      const feedResponse = await fetch(feedUrl, { headers: { 'User-Agent': 'DCBAtlasSourceMonitor/1.0 (+mailto:vallaro@gmail.com)' } })
       if (feedResponse.ok) discovered = parseFeed(await feedResponse.text(), source)
     }
     candidates.push(...discovered)
