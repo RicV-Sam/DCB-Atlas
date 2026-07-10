@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { LegacyPage } from '../../components/legacy/LegacyPage'
+import { glossaryTerms } from '../../data/glossary'
+export function getStaticPaths() { return glossaryTerms.map((term) => ({ params: { slug: term.slug }, props: { term } })) }
+const { term } = Astro.props
+const path = `/glossary/${term.slug}/`
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+---
+<BaseLayout title={`${term.name} — definition`} description={term.description} pathname={path}><LegacyPage page="glossaryTerm" path={path} base={base} /></BaseLayout>

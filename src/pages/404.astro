@@ -1,0 +1,5 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { withBase } from '../utils/site'
+---
+<BaseLayout title="Page not found" description="The requested DCB Atlas page could not be found." pathname="/404/" noindex={true}><div class="atlas-container"><section class="atlas-panel px-6 py-12 text-center"><p class="atlas-eyebrow">404</p><h1 class="atlas-title mt-3 text-5xl font-semibold">This Atlas route has moved or does not exist</h1><p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-[#526875]">Use global search or return to the homepage. Existing guide and insight routes remain available with trailing-slash canonical URLs.</p><div class="mt-7 flex justify-center gap-3"><a class="atlas-button-primary" href={withBase('/search/')}>Search DCB Atlas</a><a class="atlas-button-secondary" href={withBase('/')}>Return home</a></div></section></div></BaseLayout>

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ricv-sam.github.io/DCB-Atlas/sitemap.xml

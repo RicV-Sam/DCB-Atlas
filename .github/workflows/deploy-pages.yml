@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  repository_dispatch:
+    types:
+      - sanity-published
 
 permissions:
   contents: read
@@ -36,6 +39,14 @@ jobs:
 
       - name: Build site
         run: npm run build
+        env:
+          PUBLIC_SITE_ORIGIN: ${{ vars.PUBLIC_SITE_ORIGIN || 'https://ricv-sam.github.io' }}
+          PUBLIC_BASE_PATH: ${{ vars.PUBLIC_BASE_PATH || '/DCB-Atlas' }}
+          PUBLIC_SANITY_PROJECT_ID: ${{ vars.PUBLIC_SANITY_PROJECT_ID }}
+          PUBLIC_SANITY_DATASET: ${{ vars.PUBLIC_SANITY_DATASET || 'production' }}
+
+      - name: Verify generated routes
+        run: npm run check:routes
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { LegacyPage } from '../../components/legacy/LegacyPage'
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const description = 'Evergreen guides to direct carrier billing, VAS compliance, payment journeys, commercial models, and mobile payments.'
+---
+<BaseLayout title="DCB and VAS guides" description={description} pathname="/resources/"><LegacyPage page="resources" path="/resources/" base={base} /></BaseLayout>

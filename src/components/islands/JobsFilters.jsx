@@ -1,0 +1,11 @@
+import { useState } from 'react'
+import PropTypes from 'prop-types'
+
+export function JobsFilters({ jobs, base = '' }) {
+  const [query, setQuery] = useState('')
+  const [remote, setRemote] = useState('all')
+  const results = jobs.filter((job) => `${job.title} ${job.companyName} ${job.location} ${job.category}`.toLowerCase().includes(query.toLowerCase()) && (remote === 'all' || job.remoteType === remote))
+  const hrefFor = (path) => `${base}${path}`.replace(/\/{2,}/g, '/')
+  return <div className="space-y-5"><div className="atlas-panel grid gap-4 p-5 sm:grid-cols-[1fr_14rem]"><label><span className="mb-2 block text-xs font-semibold uppercase tracking-[.16em] text-[#5b6b73]">Search roles</span><input className="atlas-input" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Role, company, location or function" /></label><label><span className="mb-2 block text-xs font-semibold uppercase tracking-[.16em] text-[#5b6b73]">Work model</span><select className="atlas-input" value={remote} onChange={(event) => setRemote(event.target.value)}><option value="all">All work models</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="onsite">On-site</option></select></label></div>{results.length ? <div className="grid gap-4">{results.map((job) => <article key={job.slug} className="atlas-panel p-6"><p className="atlas-eyebrow">{job.companyName}</p><h2 className="atlas-title mt-2 text-2xl font-semibold"><a href={hrefFor(`/jobs/${job.slug}/`)}>{job.title}</a></h2><div className="mt-3 flex flex-wrap gap-2"><span className="atlas-chip">{job.location}</span><span className="atlas-chip">{job.remoteType}</span><span className="atlas-chip">{job.employmentType}</span></div></article>)}</div> : <div className="atlas-panel p-8 text-center"><h2 className="atlas-title text-2xl font-semibold">The reviewed jobs board is opening shortly</h2><p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#526875]">We are accepting specialist VAS, DCB, mobile payments, partnerships, compliance, product, and growth roles. Listings only appear after the employer and application link have been checked.</p></div>}</div>
+}
+JobsFilters.propTypes = { jobs: PropTypes.arrayOf(PropTypes.object).isRequired, base: PropTypes.string }

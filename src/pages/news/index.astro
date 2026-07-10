@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { NewsFilters } from '../../components/islands/NewsFilters'
+import { approvedNews, companies } from '../../content/editorial'
+import { canonicalUrl } from '../../utils/site'
+const description = 'Human-reviewed company and ecosystem news for VAS, DCB, mobile payments, operator partnerships, compliance, and digital services.'
+const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'DCB Atlas News', url: canonicalUrl('/news/'), description, mainEntity: { '@type': 'ItemList', itemListElement: approvedNews.map((item, index) => ({ '@type': 'ListItem', position: index + 1, url: canonicalUrl(`/news/${item.slug}/`), name: item.title })) } }
+---
+<BaseLayout title="Reviewed VAS and DCB industry news" description={description} pathname="/news/" structuredData={schema}>
+  <div class="atlas-container space-y-8"><section class="atlas-panel px-6 py-8 sm:px-8"><p class="atlas-eyebrow">Industry watch</p><h1 class="atlas-title mt-3 text-5xl font-semibold">Company news, with an Atlas relevance check</h1><p class="mt-5 max-w-4xl text-lg leading-8 text-[#526875]">Automation finds first-party announcements. A human checks the source, classifies the topic, and writes the “why this matters” note before anything appears here.</p><div class="mt-6 rounded-[22px] border border-[#12354a]/10 bg-white/65 p-5 text-sm leading-7 text-[#526875]"><strong class="text-[#0d1b24]">Editorial boundary:</strong> DCB Atlas links to the original publication and adds an independent relevance note. It does not reproduce company articles or present announcements as Atlas reporting.</div></section><NewsFilters client:load items={approvedNews} companies={companies} base={import.meta.env.BASE_URL.replace(/\/$/, '')} /></div>
+</BaseLayout>

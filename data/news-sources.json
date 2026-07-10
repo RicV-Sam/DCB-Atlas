@@ -1,0 +1,7 @@
+[
+  { "id": "bango", "name": "Bango News", "company": "bango", "url": "https://bango.com/news/page/1/", "mode": "rss-discovery", "active": true },
+  { "id": "boku", "name": "Boku Investor News", "company": "boku", "url": "https://investors.boku.com/", "mode": "rss-discovery", "active": true },
+  { "id": "dimoco", "name": "DIMOCO News", "company": "dimoco", "url": "https://www.dimoco.com/company/news/", "mode": "rss-discovery", "active": true },
+  { "id": "digital-virgo", "name": "Digital Virgo Newsroom", "company": "digital-virgo", "url": "https://www.digitalvirgo.com/newsroom/", "mode": "rss-discovery", "active": true },
+  { "id": "fonix", "name": "Fonix", "company": "fonix", "url": "https://www.fonix.com/news/", "mode": "rss-discovery", "active": true }
+]

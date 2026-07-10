@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { activeJobs, getCompany } from '../../content/editorial'
+import { canonicalUrl, formatDate } from '../../utils/site'
+export function getStaticPaths() { return activeJobs.map((job) => ({ params: { slug: job.slug }, props: { job } })) }
+const { job } = Astro.props
+const company = getCompany(job.company)
+const schema = { '@context': 'https://schema.org', '@type': 'JobPosting', title: job.title, description: job.description, datePosted: job.datePosted, validThrough: job.validThrough, employmentType: job.employmentType.toUpperCase().replace('-', '_'), hiringOrganization: { '@type': 'Organization', name: company.name, sameAs: company.website }, jobLocationType: job.remoteType === 'remote' ? 'TELECOMMUTE' : undefined, url: canonicalUrl(`/jobs/${job.slug}/`) }
+---
+<BaseLayout title={`${job.title} at ${company.name}`} description={job.description} pathname={`/jobs/${job.slug}/`} structuredData={schema}><article class="atlas-container"><div class="atlas-panel px-6 py-9 sm:px-9"><p class="atlas-eyebrow">{company.name}</p><h1 class="atlas-title mt-3 text-5xl font-semibold">{job.title}</h1><div class="mt-5 flex flex-wrap gap-2"><span class="atlas-chip">{job.location}</span><span class="atlas-chip">{job.remoteType}</span><span class="atlas-chip">{job.employmentType}</span><span class="atlas-chip">Apply by {formatDate(job.validThrough)}</span></div><p class="mt-7 max-w-3xl text-lg leading-8 text-[#526875]">{job.description}</p><a class="atlas-button-primary mt-7" href={job.applyUrl} rel="external">Apply on the employer site</a></div></article></BaseLayout>

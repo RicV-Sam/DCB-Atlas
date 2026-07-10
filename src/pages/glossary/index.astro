@@ -1,0 +1,6 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { LegacyPage } from '../../components/legacy/LegacyPage'
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+---
+<BaseLayout title="DCB and VAS glossary" description="Plain-English definitions for DCB, MSISDN, header enrichment, OTP, CAMARA, aggregators, and related mobile ecosystem terms." pathname="/glossary/"><LegacyPage page="glossary" path="/glossary/" base={base} /></BaseLayout>

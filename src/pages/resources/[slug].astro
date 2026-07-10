@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { LegacyPage } from '../../components/legacy/LegacyPage'
+
+export function getStaticPaths() {
+  const routes = [
+    { slug: 'what-is-direct-carrier-billing', page: 'whatIsDcb', title: 'What is Direct Carrier Billing?', description: 'A plain-English guide to DCB for operators, merchants, aggregators, and VAS teams.' },
+    { slug: 'dcb-compliance-basics', page: 'compliance', title: 'DCB compliance basics', description: 'Consent, pricing, cancellation, refunds, support, and user protection in direct carrier billing.' },
+    { slug: 'how-direct-carrier-billing-works', page: 'howDcbWorks', title: 'How Direct Carrier Billing works', description: 'A practical walkthrough of identification, charging, reporting, settlement, refunds, and support.' },
+    { slug: 'dcb-vs-card-payments-vs-wallets', page: 'payments', title: 'DCB vs cards vs wallets', description: 'A market-neutral comparison of direct carrier billing, card payments, and digital wallets.' },
+    { slug: 'operator-revenue-share-models', page: 'revenueShare', title: 'Operator revenue share models', description: 'How gross billing, operator share, aggregator share, refunds, taxes, and settlement affect merchant revenue.' },
+  ]
+  return routes.map((route) => ({ params: { slug: route.slug }, props: { route } }))
+}
+const { route } = Astro.props
+const path = `/resources/${route.slug}/`
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+---
+<BaseLayout title={route.title} description={route.description} pathname={path} type="article"><LegacyPage page={route.page} path={path} base={base} /></BaseLayout>

@@ -1,0 +1,121 @@
+---
+import '../index.css'
+import { canonicalUrl, SITE_NAME, withBase } from '../utils/site'
+
+const {
+  title,
+  description,
+  pathname = '/',
+  image = '/social-card.svg',
+  type = 'website',
+  noindex = false,
+  structuredData = [],
+} = Astro.props
+
+const fullTitle = title?.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`
+const canonical = canonicalUrl(pathname)
+const socialImage = canonicalUrl(image)
+const schemas = Array.isArray(structuredData) ? structuredData : [structuredData]
+const currentPath = Astro.url.pathname
+const navItems = [
+  ['Markets', '/markets/'],
+  ['Guides', '/resources/'],
+  ['Insights', '/insights/'],
+  ['News', '/news/'],
+  ['Jobs', '/jobs/'],
+  ['Glossary', '/glossary/'],
+  ['Search', '/search/'],
+  ['About', '/about/'],
+]
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12354a" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title="DCB Atlas Insights" href={withBase('/rss.xml')} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    {schemas.filter(Boolean).map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="atlas-shell">
+      <header class="atlas-container py-5 sm:py-6">
+        <div class="atlas-panel px-5 py-4 sm:px-7">
+          <div class="flex items-center justify-between gap-5">
+            <a href={withBase('/')} class="flex items-center gap-3" aria-label="DCB Atlas home">
+              <svg aria-hidden="true" viewBox="0 0 48 48" class="h-12 w-12" role="img">
+                <circle cx="24" cy="24" r="23" fill="#12354a" />
+                <path d="M12 25c7-9 17-12 25-8-3 2-5 5-6 9-5-2-10-1-15 3l-4-4Z" fill="#79b6bf" />
+                <path d="M15 32c5-4 11-5 17-2" fill="none" stroke="#d5b777" stroke-width="3" stroke-linecap="round" />
+              </svg>
+              <span>
+                <span class="atlas-eyebrow block">Independent VAS intelligence</span>
+                <span class="atlas-title block text-2xl font-semibold text-[#0d1b24]">DCB Atlas</span>
+              </span>
+            </a>
+            <button id="nav-toggle" class="atlas-button-secondary px-4 py-2 lg:hidden" aria-expanded="false" aria-controls="primary-nav">
+              Menu
+            </button>
+            <nav id="primary-nav" aria-label="Primary" class="hidden flex-wrap items-center justify-end gap-1 lg:flex">
+              {navItems.map(([label, path]) => {
+                const href = withBase(path)
+                const active = currentPath === href || (href !== withBase('/') && currentPath.startsWith(href))
+                return <a href={href} aria-current={active ? 'page' : undefined} class={`rounded-full px-3 py-2 text-sm font-semibold transition ${active ? 'bg-[#12354a] text-white' : 'text-[#12354a] hover:bg-white'}`}>{label}</a>
+              })}
+            </nav>
+          </div>
+          <nav id="mobile-nav" aria-label="Mobile" class="mt-4 hidden grid-cols-2 gap-2 border-t border-[#12354a]/10 pt-4 lg:hidden">
+            {navItems.map(([label, path]) => <a class="rounded-2xl bg-white/70 px-4 py-3 text-sm font-semibold text-[#12354a]" href={withBase(path)}>{label}</a>)}
+          </nav>
+        </div>
+      </header>
+
+      <main id="main-content" class="pb-14" tabindex="-1">
+        <slot />
+      </main>
+
+      <footer class="atlas-container pb-10">
+        <div class="atlas-panel grid gap-7 px-6 py-7 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div class="max-w-2xl">
+            <p class="atlas-title text-2xl font-semibold text-[#0d1b24]">DCB Atlas</p>
+            <p class="mt-2 text-sm leading-7 text-[#35505f]">Independent, evidence-aware intelligence for VAS, direct carrier billing, mobile payments, and telco monetisation.</p>
+          </div>
+          <div class="flex flex-wrap gap-x-5 gap-y-3 text-sm">
+            <a class="atlas-link" href={withBase('/methodology/')}>Methodology</a>
+            <a class="atlas-link" href={withBase('/corrections/')}>Corrections</a>
+            <a class="atlas-link" href={withBase('/authors/riccardo-vallaro/')}>Riccardo Vallaro</a>
+            <a class="atlas-link" href={withBase('/rss.xml')}>RSS</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script is:inline>
+      const button = document.getElementById('nav-toggle')
+      const mobile = document.getElementById('mobile-nav')
+      button?.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'true'
+        button.setAttribute('aria-expanded', String(!expanded))
+        mobile?.classList.toggle('hidden', expanded)
+        mobile?.classList.toggle('grid', !expanded)
+      })
+    </script>
+  </body>
+</html>

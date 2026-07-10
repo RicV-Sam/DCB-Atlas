@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { articles } from '../../content/editorial'
+import { canonicalUrl, formatDate, withBase } from '../../utils/site'
+const description = 'Named expert analysis for teams working across VAS, direct carrier billing, acquisition, compliance, operator partnerships, and mobile payments.'
+const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'DCB Atlas Insights', url: canonicalUrl('/insights/'), description }
+---
+<BaseLayout title="Expert VAS and DCB insights" description={description} pathname="/insights/" structuredData={schema}>
+  <div class="atlas-container space-y-8"><section class="atlas-panel px-6 py-8 sm:px-8"><p class="atlas-eyebrow">Insights</p><h1 class="atlas-title mt-3 text-5xl font-semibold">Analysis from inside the mobile ecosystem</h1><p class="mt-5 max-w-4xl text-lg leading-8 text-[#526875]">Opinion-led field notes and practical explainers, written by named authors, supported by source notes, and reviewed when the underlying platforms or rules change.</p></section><section class="grid gap-6 lg:grid-cols-2">{articles.map((article) => <article class="atlas-panel overflow-hidden"><img src={withBase(article.image)} alt="" class="aspect-[16/9] w-full object-cover" /><div class="p-6"><div class="flex flex-wrap gap-2"><span class="atlas-chip">Expert analysis</span><span class="atlas-chip">{article.category}</span></div><h2 class="atlas-title mt-4 text-3xl font-semibold"><a href={withBase(`/insights/${article.slug}/`)}>{article.title}</a></h2><p class="mt-4 text-sm leading-7 text-[#526875]">{article.summary}</p><p class="mt-4 text-xs font-semibold uppercase tracking-[.13em] text-[#6b7880]">By {article.author.name} · Reviewed {formatDate(article.reviewedAt)}</p><a class="atlas-button-secondary mt-5" href={withBase(`/insights/${article.slug}/`)}>Read analysis</a></div></article>)}</section></div>
+</BaseLayout>

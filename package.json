@@ -4,26 +4,35 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "build:pages": "vite build",
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:pages": "astro build",
+    "preview": "astro preview",
+    "studio": "sanity dev",
+    "studio:deploy": "sanity deploy",
     "generate:data": "node ./scripts/generate-countries.mjs",
     "analyze:drift": "node ./scripts/analyze-drift.mjs",
     "generate:weekly-post": "node ./scripts/generate-weekly-post.mjs",
+    "discover:news": "node ./scripts/discover-news.mjs",
+    "check:jobs": "node ./scripts/check-jobs.mjs",
+    "check:routes": "node ./scripts/check-routes.mjs",
+    "test": "vitest run",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "validate": "npm run lint && npm run test && npm run build && npm run check:routes"
   },
   "dependencies": {
+    "@astrojs/react": "^6.0.1",
+    "@astrojs/sitemap": "^3.7.3",
+    "@sanity/client": "^7.23.0",
+    "astro": "^7.0.7",
     "prop-types": "^15.8.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-router-dom": "^7.14.1",
-    "react-simple-maps": "^3.0.0",
-    "world-atlas": "^2.0.2",
-    "world-countries": "^5.1.0"
+    "react-router-dom": "^7.18.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
+    "@sanity/vision": "^4.22.0",
     "@tailwindcss/vite": "^4.2.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -32,7 +41,12 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
+    "sanity": "^4.22.0",
+    "sharp": "^0.34.5",
+    "styled-components": "^6.4.3",
     "tailwindcss": "^4.2.2",
-    "vite": "^8.0.4"
+    "vite": "^8.0.4",
+    "vitest": "^3.2.7",
+    "world-countries": "^5.1.0"
   }
 }

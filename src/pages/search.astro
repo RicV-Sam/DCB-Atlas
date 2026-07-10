@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { GlobalSearch } from '../components/islands/GlobalSearch'
+import countries from '../data/countries.json'
+import { articles, approvedNews, companies, activeJobs } from '../content/editorial'
+import { getEvidenceRecord } from '../data/market-evidence'
+import { glossaryTerms } from '../data/glossary'
+const items = [...countries.map((item) => ({ type: 'Market', title: item.country, summary: getEvidenceRecord(item.slug).summary, path: `/markets/${item.slug}/` })), ...articles.map((item) => ({ type: 'Insight', title: item.title, summary: item.summary, path: `/insights/${item.slug}/` })), ...companies.map((item) => ({ type: 'Company', title: item.name, summary: item.summary, path: `/companies/${item.slug}/` })), ...approvedNews.map((item) => ({ type: 'News', title: item.title, summary: item.relevance, path: `/news/${item.slug}/` })), ...activeJobs.map((item) => ({ type: 'Job', title: item.title, summary: item.description, path: `/jobs/${item.slug}/` })), ...glossaryTerms.map((item) => ({ type: 'Glossary', title: item.name, summary: item.description, path: `/glossary/${item.slug}/` }))]
+---
+<BaseLayout title="Search DCB Atlas" description="Search markets, insights, guides, companies, reviewed news, specialist jobs, and glossary terms." pathname="/search/"><div class="atlas-container"><section class="atlas-panel px-6 py-9 sm:px-9"><p class="atlas-eyebrow">Global search</p><h1 class="atlas-title mt-3 text-5xl font-semibold">Search the complete Atlas</h1><p class="mt-4 max-w-3xl text-lg leading-8 text-[#526875]">Find market records, analysis, companies, news relevance notes, jobs, and terminology from one index.</p><div class="mt-8"><GlobalSearch client:load items={items} base={import.meta.env.BASE_URL.replace(/\/$/, '')} /></div></section></div></BaseLayout>

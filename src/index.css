@@ -34,6 +34,16 @@
       radial-gradient(circle at 85% 15%, rgba(168, 123, 54, 0.15), transparent 26%),
       linear-gradient(180deg, #f4ecde 0%, #ebe0cc 55%, #e2d6c1 100%);
     color: var(--color-ink);
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: rgba(121, 182, 191, 0.35);
+  }
+
+  :focus-visible {
+    outline: 3px solid #a87b36;
+    outline-offset: 3px;
   }
 
   a {
@@ -97,5 +107,67 @@
 
   .atlas-input {
     @apply w-full rounded-2xl border border-[#12354a]/15 bg-white/85 px-4 py-3 text-sm text-[#0d1b24] outline-none transition placeholder:text-[#5f6a72] focus:border-[#12354a]/45 focus:ring-4 focus:ring-[#12354a]/10;
+  }
+
+  .atlas-chip {
+    @apply inline-flex items-center rounded-full border border-[#12354a]/12 bg-white/75 px-3 py-1.5 text-xs font-semibold text-[#35505f];
+  }
+
+  .atlas-prose {
+    @apply mx-auto max-w-3xl text-[1.04rem] leading-8 text-[#304c5b];
+  }
+
+  .atlas-prose h2 {
+    @apply mt-12 scroll-mt-28 text-3xl font-semibold leading-tight text-[#0d1b24] sm:text-4xl;
+    font-family: var(--font-display);
+  }
+
+  .atlas-prose h3 {
+    @apply mt-8 scroll-mt-28 text-2xl font-semibold text-[#0d1b24];
+    font-family: var(--font-display);
+  }
+
+  .atlas-prose p,
+  .atlas-prose ul,
+  .atlas-prose ol,
+  .atlas-prose figure,
+  .atlas-prose table {
+    @apply mt-5;
+  }
+
+  .atlas-prose ul,
+  .atlas-prose ol {
+    @apply space-y-2 pl-6;
+  }
+
+  .atlas-prose ul { list-style: disc; }
+  .atlas-prose ol { list-style: decimal; }
+
+  .atlas-prose a {
+    @apply font-semibold text-[#12354a] underline decoration-[#a87b36]/50 underline-offset-4 hover:decoration-[#a87b36];
+  }
+
+  .atlas-prose blockquote {
+    @apply my-8 rounded-[24px] border-l-4 border-[#a87b36] bg-[#f4ecde] px-6 py-5 text-lg font-medium text-[#12354a];
+  }
+
+  .atlas-table-wrap {
+    @apply overflow-x-auto rounded-[22px] border border-[#12354a]/10 bg-white/80;
+  }
+
+  .atlas-table {
+    @apply w-full min-w-[680px] border-collapse text-left text-sm;
+  }
+
+  .atlas-table th {
+    @apply bg-[#12354a] px-4 py-3 font-semibold text-white;
+  }
+
+  .atlas-table td {
+    @apply border-t border-[#12354a]/10 px-4 py-3 align-top leading-6;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-[#12354a] px-5 py-3 font-semibold text-white transition focus:translate-y-0;
   }
 }

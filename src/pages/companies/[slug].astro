@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { activeJobs, approvedNews, companies } from '../../content/editorial'
+import { canonicalUrl, formatDate, withBase } from '../../utils/site'
+export function getStaticPaths() { return companies.map((company) => ({ params: { slug: company.slug }, props: { company } })) }
+const { company } = Astro.props
+const companyNews = approvedNews.filter((item) => item.company === company.slug)
+const companyJobs = activeJobs.filter((item) => item.company === company.slug)
+const schema = { '@context': 'https://schema.org', '@type': 'Organization', name: company.name, url: company.website, description: company.summary }
+---
+<BaseLayout title={`${company.name} company profile`} description={company.summary} pathname={`/companies/${company.slug}/`} structuredData={schema}>
+  <div class="atlas-container space-y-8"><section class="atlas-panel px-6 py-9 sm:px-9"><p class="atlas-eyebrow">Company profile · {company.region}</p><h1 class="atlas-title mt-3 text-5xl font-semibold">{company.name}</h1><p class="mt-5 max-w-4xl text-lg leading-8 text-[#526875]">{company.summary}</p><div class="mt-5 flex flex-wrap gap-2">{company.focus.map((focus) => <span class="atlas-chip">{focus}</span>)}</div><div class="mt-7 flex flex-wrap gap-3"><a class="atlas-button-primary" href={company.website} rel="external">Official website</a><a class="atlas-button-secondary" href={company.newsUrl} rel="external">First-party news</a><a class="atlas-button-secondary" href={company.careersUrl} rel="external">Careers</a></div></section><section><p class="atlas-eyebrow">Reviewed news</p><h2 class="atlas-title mt-2 text-4xl font-semibold">Latest {company.name} signals</h2>{companyNews.length ? <div class="mt-5 grid gap-5 lg:grid-cols-2">{companyNews.map((item) => <article class="atlas-panel p-6"><p class="text-xs font-semibold uppercase tracking-[.13em] text-[#a87b36]">{formatDate(item.originalDate)}</p><h3 class="atlas-title mt-2 text-2xl font-semibold"><a href={withBase(`/news/${item.slug}/`)}>{item.title}</a></h3><p class="mt-3 text-sm leading-7 text-[#526875]">{item.relevance}</p></article>)}</div> : <p class="atlas-panel mt-5 p-6 text-sm text-[#526875]">No approved news notes yet.</p>}</section><section class="atlas-panel p-6"><p class="atlas-eyebrow">Open roles</p><h2 class="atlas-title mt-2 text-3xl font-semibold">{company.name} jobs on DCB Atlas</h2><p class="mt-3 text-sm leading-7 text-[#526875]">{companyJobs.length ? `${companyJobs.length} reviewed role(s) currently active.` : 'No reviewed roles are currently active. Check the official careers page for the complete listing.'}</p></section></div>
+</BaseLayout>
