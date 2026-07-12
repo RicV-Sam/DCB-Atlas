@@ -3,5 +3,20 @@
   { "id": "boku", "name": "Boku Investor News", "company": "boku", "url": "https://investors.boku.com/", "mode": "rss-discovery", "active": true },
   { "id": "dimoco", "name": "DIMOCO News", "company": "dimoco", "url": "https://www.dimoco.com/company/news/", "mode": "rss-discovery", "active": true },
   { "id": "digital-virgo", "name": "Digital Virgo Newsroom", "company": "digital-virgo", "url": "https://www.digitalvirgo.com/newsroom/", "mode": "rss-discovery", "active": true },
-  { "id": "fonix", "name": "Fonix", "company": "fonix", "url": "https://www.fonix.com/news/", "mode": "rss-discovery", "active": true }
+  { "id": "fonix", "name": "Fonix", "company": "fonix", "url": "https://www.fonix.com/blog/", "mode": "rss-discovery", "active": true },
+  { "id": "telecoming", "name": "Telecoming", "company": "telecoming", "url": "https://www.telecoming.com/", "mode": "rss-discovery", "active": true },
+  { "id": "empello", "name": "Empello", "company": "empello", "url": "https://empello.com/", "mode": "rss-discovery", "active": true },
+  { "id": "content-for-mobile", "name": "Content For Mobile", "company": "content-for-mobile", "url": "https://contentformobile.net/", "mode": "rss-discovery", "active": true },
+  { "id": "mcp-insight", "name": "MCP Insight", "company": "mcp-insight", "url": "https://mcpinsight.com/", "mode": "rss-discovery", "active": true },
+  { "id": "evina", "name": "Evina", "company": "evina", "url": "https://www.evina.com/", "mode": "rss-discovery", "active": true },
+  { "id": "mfilterit", "name": "mFilterIt", "company": "mfilterit", "url": "https://www.mfilterit.com/", "mode": "rss-discovery", "active": true },
+  { "id": "basebone", "name": "Basebone", "company": "basebone", "url": "https://www.basebone.com/", "mode": "rss-discovery", "active": true },
+  { "id": "mobimind", "name": "MobiMind", "company": "mobimind", "url": "https://www.mobi-mind.com/", "mode": "rss-discovery", "active": true },
+  { "id": "wister", "name": "Wister", "company": "wister", "url": "https://wister.fr/", "mode": "rss-discovery", "active": true },
+  { "id": "renxo", "name": "Renxo", "company": "renxo", "url": "https://www.renxo.com/", "mode": "rss-discovery", "active": true },
+  { "id": "hyve-mobile", "name": "Hyve Mobile", "company": "hyve-mobile", "url": "https://hyvemobile.com/", "mode": "rss-discovery", "active": true },
+  { "id": "penrose-systems", "name": "Penrose Systems", "company": "penrose-systems", "url": "https://www.penrosesystems.com/", "mode": "rss-discovery", "active": true },
+  { "id": "upstream-systems", "name": "Upstream Systems", "company": "upstream-systems", "url": "https://www.upstreamsystems.com/", "mode": "rss-discovery", "active": true },
+  { "id": "cookies-digital", "name": "Cookies Digital", "company": "cookies-digital", "url": "https://www.cookies.digital/news", "mode": "rss-discovery", "active": true },
+  { "id": "first-screen", "name": "1st Screen", "company": "first-screen", "url": "https://www.1stscreen.com/", "mode": "rss-discovery", "active": true }
 ]
