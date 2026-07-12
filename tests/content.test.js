@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { activeJobs, jobs, newsItems } from '../src/content/editorial'
+import { activeJobs, companies, jobs, newsItems } from '../src/content/editorial'
 import { canShowScores, getEvidenceRecord, validateEvidenceRecord, verifiedMarketEvidence } from '../src/data/market-evidence'
 
 describe('market evidence rules', () => {
@@ -25,6 +25,14 @@ describe('news review rules', () => {
 
   it('never exposes a news item without a substantive relevance note', () => {
     expect(newsItems.every((item) => item.status !== 'approved' || item.relevance.length >= 40)).toBe(true)
+  })
+})
+
+describe('company directory rules', () => {
+  it('keeps monitored companies uniquely addressable with first-party URLs', () => {
+    expect(companies.length).toBe(20)
+    expect(new Set(companies.map((company) => company.slug)).size).toBe(companies.length)
+    expect(companies.every((company) => company.website.startsWith('https://') && company.newsUrl.startsWith('https://'))).toBe(true)
   })
 })
 

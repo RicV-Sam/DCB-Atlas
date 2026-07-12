@@ -79,6 +79,7 @@
 
   .atlas-panel {
     @apply rounded-[28px] border border-white/50 bg-white/70 shadow-[0_18px_50px_rgba(17,35,49,0.12)] backdrop-blur;
+    min-width: 0;
   }
 
   .atlas-border {
@@ -107,6 +108,7 @@
 
   .atlas-input {
     @apply w-full rounded-2xl border border-[#12354a]/15 bg-white/85 px-4 py-3 text-sm text-[#0d1b24] outline-none transition placeholder:text-[#5f6a72] focus:border-[#12354a]/45 focus:ring-4 focus:ring-[#12354a]/10;
+    min-width: 0;
   }
 
   .atlas-chip {

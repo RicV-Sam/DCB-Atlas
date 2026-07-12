@@ -54,8 +54,83 @@ export const companies = [
   },
   {
     slug: 'fonix', name: 'Fonix', region: 'United Kingdom and Ireland', focus: ['Mobile payments', 'Messaging', 'Interactivity'],
-    website: 'https://www.fonix.com/', newsUrl: 'https://www.fonix.com/news/', careersUrl: 'https://www.fonix.com/careers/',
+    website: 'https://www.fonix.com/', newsUrl: 'https://www.fonix.com/blog/', careersUrl: 'https://www.fonix.com/careers/',
     summary: 'A mobile payments and messaging provider serving media, charity, and digital-service organisations.',
+  },
+  {
+    slug: 'telecoming', name: 'Telecoming', region: 'Global', focus: ['Mobile monetisation', 'Digital content', 'Advertising technology'],
+    website: 'https://www.telecoming.com/', newsUrl: 'https://www.telecoming.com/',
+    summary: 'A technology company working across mobile monetisation, digital content distribution, and audience acquisition.',
+  },
+  {
+    slug: 'empello', name: 'Empello', region: 'Global', focus: ['Anti-fraud', 'Compliance monitoring', 'DCB'],
+    website: 'https://empello.com/', newsUrl: 'https://empello.com/',
+    summary: 'A monitoring and anti-fraud specialist focused on mobile payments, value-added services, and direct carrier billing.',
+  },
+  {
+    slug: 'content-for-mobile', name: 'Content For Mobile', region: 'Europe', focus: ['Mobile content', 'VAS', 'Distribution'],
+    website: 'https://contentformobile.net/', newsUrl: 'https://contentformobile.net/',
+    summary: 'A mobile-content business operating in the value-added services and digital entertainment ecosystem.',
+  },
+  {
+    slug: 'mcp-insight', name: 'MCP Insight', region: 'Global', focus: ['Brand protection', 'Compliance', 'Mobile VAS'],
+    website: 'https://mcpinsight.com/', newsUrl: 'https://mcpinsight.com/',
+    summary: 'A brand-protection and compliance-monitoring company serving mobile VAS and direct carrier billing programmes.',
+  },
+  {
+    slug: 'evina', name: 'Evina', region: 'Global', focus: ['Cybersecurity', 'Payment protection', 'Anti-fraud'],
+    website: 'https://www.evina.com/', newsUrl: 'https://www.evina.com/',
+    summary: 'A cybersecurity company focused on protecting mobile transactions and digital merchant growth from fraud.',
+  },
+  {
+    slug: 'mfilterit', name: 'mFilterIt', region: 'Global', focus: ['Ad fraud', 'Brand safety', 'Traffic quality'],
+    website: 'https://www.mfilterit.com/', newsUrl: 'https://www.mfilterit.com/',
+    summary: 'A measurement and verification company working across advertising fraud, brand safety, and digital traffic quality.',
+  },
+  {
+    slug: 'basebone', name: 'Basebone', region: 'Global', focus: ['Mobile applications', 'Subscriptions', 'Digital content'],
+    website: 'https://www.basebone.com/', newsUrl: 'https://www.basebone.com/',
+    summary: 'A developer and operator of subscription-based mobile applications and consumer digital services.',
+  },
+  {
+    slug: 'mobimind', name: 'MobiMind', region: 'Europe', focus: ['Mobile services', 'Content', 'VAS'],
+    website: 'https://www.mobi-mind.com/', newsUrl: 'https://www.mobi-mind.com/',
+    summary: 'A mobile-services company operating across content, distribution, and value-added service partnerships.',
+  },
+  {
+    slug: 'wister', name: 'Wister', region: 'Europe', focus: ['Mobile entertainment', 'VAS', 'Content distribution'],
+    website: 'https://wister.fr/', newsUrl: 'https://wister.fr/',
+    summary: 'A mobile entertainment and value-added services company serving operator and digital-content channels.',
+  },
+  {
+    slug: 'renxo', name: 'Renxo', region: 'Latin America and global', focus: ['Digital entertainment', 'Mobile content', 'VAS'],
+    website: 'https://www.renxo.com/', newsUrl: 'https://www.renxo.com/',
+    summary: 'A digital entertainment company participating in mobile content and value-added service markets.',
+  },
+  {
+    slug: 'hyve-mobile', name: 'Hyve Mobile', region: 'Global', focus: ['Mobile services', 'Digital content', 'Partnerships'],
+    website: 'https://hyvemobile.com/', newsUrl: 'https://hyvemobile.com/',
+    summary: 'A mobile-services business working with digital content and distribution partners.',
+  },
+  {
+    slug: 'penrose-systems', name: 'Penrose Systems', region: 'Global', focus: ['Mobile technology', 'Digital services', 'Platforms'],
+    website: 'https://www.penrosesystems.com/', newsUrl: 'https://www.penrosesystems.com/',
+    summary: 'A technology company operating in the mobile and digital-services ecosystem.',
+  },
+  {
+    slug: 'upstream-systems', name: 'Upstream Systems', region: 'Global', focus: ['Mobile marketing', 'Customer acquisition', 'Mobile security'],
+    website: 'https://www.upstreamsystems.com/', newsUrl: 'https://www.upstreamsystems.com/',
+    summary: 'A mobile-marketing technology company focused on customer acquisition, engagement, and transaction security.',
+  },
+  {
+    slug: 'cookies-digital', name: 'Cookies Digital', region: 'Europe and global', focus: ['Digital content', 'Mobile entertainment', 'VAS'],
+    website: 'https://www.cookies.digital/', newsUrl: 'https://www.cookies.digital/news',
+    summary: 'A digital-content company participating in mobile entertainment and value-added service distribution.',
+  },
+  {
+    slug: 'first-screen', name: '1st Screen', region: 'Africa and global', focus: ['Mobile engagement', 'Digital media', 'VAS'],
+    website: 'https://www.1stscreen.com/', newsUrl: 'https://www.1stscreen.com/',
+    summary: 'A mobile engagement and digital-media company operating across value-added service markets.',
   },
 ]
 
