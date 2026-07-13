@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">VAS acquisition channel map</title>
+  <desc id="desc">Four acquisition jobs show how Google, social, programmatic, affiliates, operators and owned media contribute differently.</desc>
+  <rect width="1600" height="900" fill="#f6f1e7"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="90" y="90" fill="#0d1b24" font-size="48" font-weight="700">Choose the route for the job</text>
+    <text x="90" y="132" fill="#526875" font-size="23">No channel wins every stage of the customer journey.</text>
+    <g transform="translate(80 190)">
+      <g transform="translate(0 0)">
+        <rect width="700" height="270" rx="28" fill="#12354a"/>
+        <text x="42" y="58" fill="#d5b777" font-size="20" font-weight="700" letter-spacing="3">01 • CAPTURE DEMAND</text>
+        <text x="42" y="112" fill="#f4ecde" font-size="36" font-weight="700">Search + operator discovery</text>
+        <text x="42" y="157" fill="#dce7eb" font-size="22">Best when the customer already has intent</text>
+        <rect x="42" y="190" width="254" height="46" rx="23" fill="#f4ecde"/><text x="169" y="220" text-anchor="middle" fill="#0d1b24" font-size="18" font-weight="700">PROVE QUERY QUALITY</text>
+        <text x="322" y="220" fill="#cdd7d9" font-size="18">Risk: limited category demand</text>
+      </g>
+      <g transform="translate(740 0)">
+        <rect width="700" height="270" rx="28" fill="#e2f2e9" stroke="#a8cdb9" stroke-width="2"/>
+        <text x="42" y="58" fill="#1e6546" font-size="20" font-weight="700" letter-spacing="3">02 • CREATE DEMAND</text>
+        <text x="42" y="112" fill="#0d1b24" font-size="36" font-weight="700">Social + visual Google</text>
+        <text x="42" y="157" fill="#526875" font-size="22">Best when the product needs demonstration</text>
+        <rect x="42" y="190" width="286" height="46" rx="23" fill="#12354a"/><text x="185" y="220" text-anchor="middle" fill="#f4ecde" font-size="18" font-weight="700">PROVE RETAINED VALUE</text>
+        <text x="354" y="220" fill="#526875" font-size="18">Risk: attention ≠ intent</text>
+      </g>
+      <g transform="translate(0 310)">
+        <rect width="700" height="270" rx="28" fill="#f2e6c9" stroke="#d5b777" stroke-width="2"/>
+        <text x="42" y="58" fill="#725821" font-size="20" font-weight="700" letter-spacing="3">03 • EXTEND REACH</text>
+        <text x="42" y="112" fill="#0d1b24" font-size="36" font-weight="700">Programmatic + affiliates</text>
+        <text x="42" y="157" fill="#526875" font-size="22">Best for new inventory, specialists and scale</text>
+        <rect x="42" y="190" width="304" height="46" rx="23" fill="#0d1b24"/><text x="194" y="220" text-anchor="middle" fill="#f4ecde" font-size="18" font-weight="700">PROVE THE FULL SOURCE</text>
+        <text x="370" y="220" fill="#526875" font-size="18">Risk: supply-chain opacity</text>
+      </g>
+      <g transform="translate(740 310)">
+        <rect width="700" height="270" rx="28" fill="#dce7eb" stroke="#a9c0c9" stroke-width="2"/>
+        <text x="42" y="58" fill="#12354a" font-size="20" font-weight="700" letter-spacing="3">04 • BUILD VALUE</text>
+        <text x="42" y="112" fill="#0d1b24" font-size="36" font-weight="700">Owned CRM + partnerships</text>
+        <text x="42" y="157" fill="#526875" font-size="22">Best for activation, retention and trust</text>
+        <rect x="42" y="190" width="284" height="46" rx="23" fill="#1e6546"/><text x="184" y="220" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">PROVE INCREMENTAL LIFT</text>
+        <text x="352" y="220" fill="#526875" font-size="18">Risk: permission + fatigue</text>
+      </g>
+    </g>
+    <rect x="80" y="804" width="1440" height="3" fill="#d5b777"/>
+    <text x="800" y="850" text-anchor="middle" fill="#12354a" font-size="22" font-weight="700">Channel choice follows the job • Budget follows verified cohort value</text>
+  </g>
+</svg>

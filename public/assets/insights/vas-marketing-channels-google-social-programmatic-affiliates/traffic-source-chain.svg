@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">The complete VAS traffic source chain</title>
+  <desc id="desc">A traceable journey connects the commercial owner, buying platform, supply path, media placement, creative, landing flow, consent, billing and retention.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L9 3 0 6z" fill="#d5b777"/></marker></defs>
+  <rect width="1600" height="900" fill="#0d1b24"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="90" y="92" fill="#f4ecde" font-size="48" font-weight="700">“Traffic source” is a chain of evidence</text>
+    <text x="90" y="136" fill="#cdd7d9" font-size="23">Keep the route identifiable from commercial ownership to retained value.</text>
+    <g transform="translate(70 220)">
+      <g>
+        <rect width="270" height="150" rx="24" fill="#f4ecde"/>
+        <text x="135" y="53" text-anchor="middle" fill="#526875" font-size="18" font-weight="700" letter-spacing="2">WHO OWNS IT?</text>
+        <text x="135" y="94" text-anchor="middle" fill="#0d1b24" font-size="27" font-weight="700">Commercial route</text>
+        <text x="135" y="124" text-anchor="middle" fill="#526875" font-size="18">Direct • agency • affiliate</text>
+      </g>
+      <path d="M282 75h74" stroke="#d5b777" stroke-width="6" marker-end="url(#arrow)"/>
+      <g transform="translate(370 0)">
+        <rect width="270" height="150" rx="24" fill="#e2f2e9"/>
+        <text x="135" y="53" text-anchor="middle" fill="#1e6546" font-size="18" font-weight="700" letter-spacing="2">HOW WAS IT BOUGHT?</text>
+        <text x="135" y="94" text-anchor="middle" fill="#0d1b24" font-size="27" font-weight="700">Buying platform</text>
+        <text x="135" y="124" text-anchor="middle" fill="#526875" font-size="18">Ad platform • DSP • network</text>
+      </g>
+      <path d="M652 75h74" stroke="#d5b777" stroke-width="6" marker-end="url(#arrow)"/>
+      <g transform="translate(740 0)">
+        <rect width="270" height="150" rx="24" fill="#dce7eb"/>
+        <text x="135" y="53" text-anchor="middle" fill="#12354a" font-size="18" font-weight="700" letter-spacing="2">WHO SOLD IT?</text>
+        <text x="135" y="94" text-anchor="middle" fill="#0d1b24" font-size="27" font-weight="700">Supply path</text>
+        <text x="135" y="124" text-anchor="middle" fill="#526875" font-size="18">Exchange • seller • sub-source</text>
+      </g>
+      <path d="M1022 75h74" stroke="#d5b777" stroke-width="6" marker-end="url(#arrow)"/>
+      <g transform="translate(1110 0)">
+        <rect width="350" height="150" rx="24" fill="#f2e6c9"/>
+        <text x="175" y="53" text-anchor="middle" fill="#725821" font-size="18" font-weight="700" letter-spacing="2">WHERE DID IT APPEAR?</text>
+        <text x="175" y="94" text-anchor="middle" fill="#0d1b24" font-size="27" font-weight="700">Media placement</text>
+        <text x="175" y="124" text-anchor="middle" fill="#526875" font-size="18">Site • app • feed • creator • message</text>
+      </g>
+    </g>
+    <path d="M1420 390v72H180v68" fill="none" stroke="#d5b777" stroke-width="6" marker-end="url(#arrow)"/>
+    <g transform="translate(70 545)">
+      <g>
+        <rect width="270" height="150" rx="24" fill="#f2e6c9"/>
+        <text x="135" y="53" text-anchor="middle" fill="#725821" font-size="18" font-weight="700" letter-spacing="2">WHAT WAS PROMISED?</text>
+        <text x="135" y="94" text-anchor="middle" fill="#0d1b24" font-size="27" font-weight="700">Creative + offer</text>
+        <text x="135" y="124" text-anchor="middle" fill="#526875" font-size="18">Ad • pre-lander • price</text>
+      </g>
+      <path d="M282 75h74" stroke="#d5b777" stroke-width="6" marker-end="url(#arrow)"/>
+      <g transform="translate(370 0)">
+        <rect width="270" height="150" rx="24" fill="#dce7eb"/>
+        <text x="135" y="53" text-anchor="middle" fill="#12354a" font-size="18" font-weight="700" letter-spacing="2">WHAT DID THEY SEE?</text>
+        <text x="135" y="94" text-anchor="middle" fill="#0d1b24" font-size="27" font-weight="700">Landing journey</text>
+        <text x="135" y="124" text-anchor="middle" fill="#526875" font-size="18">Page • terms • redirects</text>
+      </g>
+      <path d="M652 75h74" stroke="#d5b777" stroke-width="6" marker-end="url(#arrow)"/>
+      <g transform="translate(740 0)">
+        <rect width="270" height="150" rx="24" fill="#e2f2e9"/>
+        <text x="135" y="53" text-anchor="middle" fill="#1e6546" font-size="18" font-weight="700" letter-spacing="2">WHAT WAS AGREED?</text>
+        <text x="135" y="94" text-anchor="middle" fill="#0d1b24" font-size="27" font-weight="700">Consent evidence</text>
+        <text x="135" y="124" text-anchor="middle" fill="#526875" font-size="18">Confirmation • timestamp</text>
+      </g>
+      <path d="M1022 75h74" stroke="#d5b777" stroke-width="6" marker-end="url(#arrow)"/>
+      <g transform="translate(1110 0)">
+        <rect width="350" height="150" rx="24" fill="#d5b777"/>
+        <text x="175" y="53" text-anchor="middle" fill="#725821" font-size="18" font-weight="700" letter-spacing="2">WHAT VALUE FOLLOWED?</text>
+        <text x="175" y="94" text-anchor="middle" fill="#0d1b24" font-size="27" font-weight="700">Billing + retention</text>
+        <text x="175" y="124" text-anchor="middle" fill="#526875" font-size="18">First bill • usage • LTV</text>
+      </g>
+    </g>
+    <rect x="70" y="790" width="1460" height="3" fill="#73b897"/>
+    <text x="800" y="842" text-anchor="middle" fill="#f4ecde" font-size="24" font-weight="700">One privacy-safe journey ID • Eight accountable stages • One reconciled cohort</text>
+  </g>
+</svg>

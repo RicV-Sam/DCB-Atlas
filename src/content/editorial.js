@@ -8,6 +8,17 @@ export const author = {
 
 export const articles = [
   {
+    slug: 'vas-marketing-channels-google-social-programmatic-affiliates',
+    title: 'How VAS Companies Acquire Customers: Google, Social, Programmatic, Affiliates and Beyond',
+    summary: 'A channel-by-channel guide to scale, intent, control, attribution, traffic quality, compliance, and sustainable subscriber economics.',
+    publishedAt: '2026-07-13',
+    updatedAt: '2026-07-13',
+    reviewedAt: '2026-07-13',
+    category: 'Advertising and acquisition',
+    author,
+    image: '/assets/insights/vas-marketing-channels-google-social-programmatic-affiliates/hero.png',
+  },
+  {
     slug: 'google-visual-advertising-mobile-vas',
     title: 'Google Visual Advertising in Mobile VAS: Beyond the Generic “Download” Banner',
     summary: 'Why VAS acquisition must connect media buying with product marketing, informed consent, usage, retention, and lifetime value.',

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" role="img" aria-labelledby="title desc">
+  <title id="title">Every click has a source</title>
+  <desc id="desc">Google, social, programmatic, affiliate, operator and owned media routes connect through a traceable acquisition system to retained subscriber value.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d1b24"/><stop offset="1" stop-color="#123f54"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#d5b777" stroke-opacity=".09"/></pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#071116" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1600" height="800" rx="0" fill="url(#bg)"/>
+  <rect width="1600" height="800" fill="url(#grid)"/>
+  <circle cx="1418" cy="116" r="210" fill="#d5b777" opacity=".09"/>
+  <circle cx="1430" cy="665" r="260" fill="#5aa882" opacity=".08"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="112" y="132" fill="#d5b777" font-size="24" font-weight="700" letter-spacing="5">VAS ACQUISITION</text>
+    <text x="108" y="240" fill="#f4ecde" font-size="82" font-weight="700">Every click</text>
+    <text x="108" y="330" fill="#f4ecde" font-size="82" font-weight="700">has a source.</text>
+    <text x="112" y="402" fill="#cdd7d9" font-size="28">Trace the route. Prove the consent.</text>
+    <text x="112" y="444" fill="#cdd7d9" font-size="28">Measure value, not only conversions.</text>
+    <g transform="translate(110 526)">
+      <rect width="432" height="92" rx="18" fill="#f4ecde"/>
+      <text x="28" y="38" fill="#526875" font-size="20" font-weight="700" letter-spacing="2">THE REAL OUTCOME</text>
+      <text x="28" y="69" fill="#0d1b24" font-size="24" font-weight="700">Billed • Active • Retained • Valuable</text>
+    </g>
+  </g>
+  <g filter="url(#shadow)" font-family="Inter, Arial, sans-serif">
+    <path d="M850 150C1040 150 1010 360 1158 390" fill="none" stroke="#d5b777" stroke-width="4" stroke-dasharray="10 12" opacity=".7"/>
+    <path d="M850 250C1000 250 1010 365 1158 390" fill="none" stroke="#73b897" stroke-width="4" stroke-dasharray="10 12" opacity=".7"/>
+    <path d="M850 350C990 350 1020 375 1158 390" fill="none" stroke="#f4ecde" stroke-width="4" stroke-dasharray="10 12" opacity=".55"/>
+    <path d="M850 450C990 450 1020 405 1158 390" fill="none" stroke="#d5b777" stroke-width="4" stroke-dasharray="10 12" opacity=".7"/>
+    <path d="M850 550C1000 550 1010 415 1158 390" fill="none" stroke="#73b897" stroke-width="4" stroke-dasharray="10 12" opacity=".7"/>
+    <path d="M850 650C1040 650 1010 430 1158 390" fill="none" stroke="#f4ecde" stroke-width="4" stroke-dasharray="10 12" opacity=".55"/>
+    <g font-size="23" font-weight="700">
+      <rect x="632" y="106" width="224" height="84" rx="20" fill="#f4ecde"/><text x="744" y="158" text-anchor="middle" fill="#0d1b24">GOOGLE</text>
+      <rect x="632" y="206" width="224" height="84" rx="20" fill="#e2f2e9"/><text x="744" y="258" text-anchor="middle" fill="#1e6546">SOCIAL</text>
+      <rect x="632" y="306" width="224" height="84" rx="20" fill="#dce7eb"/><text x="744" y="358" text-anchor="middle" fill="#12354a">PROGRAMMATIC</text>
+      <rect x="632" y="406" width="224" height="84" rx="20" fill="#f2e6c9"/><text x="744" y="458" text-anchor="middle" fill="#725821">AFFILIATES</text>
+      <rect x="632" y="506" width="224" height="84" rx="20" fill="#e2f2e9"/><text x="744" y="558" text-anchor="middle" fill="#1e6546">OPERATORS</text>
+      <rect x="632" y="606" width="224" height="84" rx="20" fill="#dce7eb"/><text x="744" y="658" text-anchor="middle" fill="#12354a">OWNED MEDIA</text>
+    </g>
+    <circle cx="1240" cy="390" r="122" fill="#d5b777"/>
+    <circle cx="1240" cy="390" r="94" fill="#0d1b24" stroke="#f4ecde" stroke-width="3"/>
+    <text x="1240" y="374" text-anchor="middle" fill="#d5b777" font-size="23" font-weight="700" letter-spacing="3">SUBSCRIBER</text>
+    <text x="1240" y="416" text-anchor="middle" fill="#f4ecde" font-size="32" font-weight="700">VALUE</text>
+    <path d="M1360 390h106" stroke="#d5b777" stroke-width="6"/>
+    <path d="m1448 372 28 18-28 18" fill="none" stroke="#d5b777" stroke-width="6"/>
+    <text x="1475" y="350" text-anchor="middle" fill="#f4ecde" font-size="18" font-weight="700">LTV</text>
+    <text x="1475" y="438" text-anchor="middle" fill="#cdd7d9" font-size="17">not just CPA</text>
+  </g>
+</svg>
