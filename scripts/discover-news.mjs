@@ -9,11 +9,60 @@ const projectId = process.env.SANITY_PROJECT_ID
 const dataset = process.env.SANITY_DATASET ?? 'production'
 const client = token && projectId ? createClient({ projectId, dataset, token, apiVersion: '2026-07-01', useCdn: false }) : null
 const now = new Date().toISOString()
+const fetchAttempts = 3
+const fetchTimeoutMs = 15_000
+const requestHeaders = {
+  'User-Agent': 'DCBAtlasSourceMonitor/1.0 (+mailto:vallaro@gmail.com)',
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,application/rss+xml;q=0.8,application/atom+xml;q=0.8,*/*;q=0.5',
+  'Accept-Language': 'en-GB,en;q=0.8',
+}
 
 const strip = (value = '') => value.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim()
 const canonical = (value) => { try { const url = new URL(value); url.hash = ''; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach((key) => url.searchParams.delete(key)); return url.toString() } catch { return null } }
 const hash = (value) => createHash('sha256').update(value).digest('hex').slice(0, 24)
 const first = (xml, expression) => strip(xml.match(expression)?.[1])
+const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))
+
+const describeError = (error) => {
+  const message = error instanceof Error ? error.message : String(error)
+  const cause = error?.cause
+  if (!cause) return message
+  const causeMessage = [cause.code, cause.message].filter(Boolean).join(': ')
+  return causeMessage ? `${message} (${causeMessage})` : message
+}
+
+const fetchWithRetry = async (url, { throwOnHttpError = true } = {}) => {
+  let lastError
+
+  for (let attempt = 1; attempt <= fetchAttempts; attempt += 1) {
+    let response
+    try {
+      response = await fetch(url, {
+        headers: requestHeaders,
+        redirect: 'follow',
+        signal: AbortSignal.timeout(fetchTimeoutMs),
+      })
+    } catch (error) {
+      lastError = error
+      if (attempt === fetchAttempts) throw new Error(`${describeError(error)} after ${fetchAttempts} attempts`)
+      console.warn(`Fetch attempt ${attempt}/${fetchAttempts} failed for ${url}: ${describeError(error)}; retrying.`)
+      await wait(1_000 * attempt)
+      continue
+    }
+
+    if (response.ok) return response
+    if (attempt === fetchAttempts) {
+      if (throwOnHttpError) throw new Error(`HTTP ${response.status} after ${fetchAttempts} attempts`)
+      return response
+    }
+
+    await response.body?.cancel()
+    console.warn(`Fetch attempt ${attempt}/${fetchAttempts} returned HTTP ${response.status} for ${url}; retrying.`)
+    await wait(1_000 * attempt)
+  }
+
+  throw lastError
+}
 
 const discoverFeedUrl = (html, origin) => {
   const match = html.match(/<link[^>]+type=["']application\/(?:rss|atom)\+xml["'][^>]+href=["']([^"']+)["']/i) ?? html.match(/<link[^>]+href=["']([^"']+)["'][^>]+type=["']application\/(?:rss|atom)\+xml["']/i)
@@ -35,13 +84,12 @@ const health = []
 const candidates = []
 for (const source of sources) {
   try {
-    const response = await fetch(source.url, { headers: { 'User-Agent': 'DCBAtlasSourceMonitor/1.0 (+mailto:vallaro@gmail.com)' }, redirect: 'follow' })
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const response = await fetchWithRetry(source.url)
     const html = await response.text()
     const feedUrl = discoverFeedUrl(html, source.url)
     let discovered = []
     if (feedUrl) {
-      const feedResponse = await fetch(feedUrl, { headers: { 'User-Agent': 'DCBAtlasSourceMonitor/1.0 (+mailto:vallaro@gmail.com)' } })
+      const feedResponse = await fetchWithRetry(feedUrl, { throwOnHttpError: false })
       if (feedResponse.ok) discovered = parseFeed(await feedResponse.text(), source)
     }
     candidates.push(...discovered)
