@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { canonicalUrl, withBase } from '../../utils/site'
+
+const { title, description, pathname, eyebrow = 'Nigeria market intelligence', lead, type = 'WebPage', image = '/assets/markets/nigeria/nigeria-social-card.jpg' } = Astro.props
+const pages = [
+  ['Overview', '/markets/nigeria/'],
+  ['How it works', '/markets/nigeria/how-it-works/'],
+  ['NCC licensing', '/markets/nigeria/ncc-licensing/'],
+  ['Company directory', '/markets/nigeria/vas-companies/'],
+  ['Choosing a partner', '/markets/nigeria/choosing-a-partner/'],
+  ['Contracts & payments', '/markets/nigeria/contracts-payments/'],
+  ['Entry checklist', '/markets/nigeria/market-entry-checklist/'],
+]
+const currentLabel = pages.find(([, path]) => path === pathname)?.[0] ?? 'Nigeria'
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: canonicalUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Markets', item: canonicalUrl('/markets/') },
+    { '@type': 'ListItem', position: 3, name: 'Nigeria', item: canonicalUrl('/markets/nigeria/') },
+    ...(pathname === '/markets/nigeria/' ? [] : [{ '@type': 'ListItem', position: 4, name: currentLabel, item: canonicalUrl(pathname) }]),
+  ],
+}
+const pageSchema = { '@context': 'https://schema.org', '@type': type, name: title, headline: type === 'Article' ? title : undefined, description, url: canonicalUrl(pathname), image: canonicalUrl(image), datePublished: '2026-07-21', dateModified: '2026-07-21', author: type === 'Article' ? { '@type': 'Person', name: 'Riccardo Vallaro', url: canonicalUrl('/authors/riccardo-vallaro/') } : undefined, publisher: { '@type': 'Organization', name: 'DCB Atlas', url: canonicalUrl('/') } }
+---
+<BaseLayout title={title} description={description} pathname={pathname} image={image} type={type === 'Article' ? 'article' : 'website'} structuredData={[pageSchema, breadcrumb]}>
+  <div class="atlas-container space-y-8">
+    <nav aria-label="Breadcrumb" class="px-1 text-sm text-[#526875]">
+      <ol class="flex flex-wrap items-center gap-2"><li><a class="atlas-link" href={withBase('/markets/')}>Markets</a></li><li aria-hidden="true">/</li><li><a class="atlas-link" href={withBase('/markets/nigeria/')}>Nigeria</a></li>{pathname !== '/markets/nigeria/' && <><li aria-hidden="true">/</li><li aria-current="page">{currentLabel}</li></>}</ol>
+    </nav>
+    <header class="atlas-panel overflow-hidden px-6 py-8 sm:px-8 lg:px-10 lg:py-11">
+      <div class="max-w-5xl"><p class="atlas-eyebrow">{eyebrow}</p><h1 class="atlas-title mt-3 text-4xl font-semibold leading-tight text-[#0d1b24] sm:text-5xl lg:text-6xl">{title}</h1><p class="mt-5 max-w-4xl text-lg leading-8 text-[#526875]">{lead}</p><div class="mt-6 flex flex-wrap gap-2"><span class="atlas-chip">Last reviewed 21 July 2026</span><span class="atlas-chip">NCC dataset: July 2026</span><span class="atlas-chip">Independent verification required</span></div></div>
+    </header>
+    <nav aria-label="Nigeria market pages" class="atlas-panel p-4"><ul class="flex flex-wrap gap-2">{pages.map(([label, path]) => <li><a href={withBase(path)} aria-current={path === pathname ? 'page' : undefined} class={`inline-flex rounded-full px-4 py-2 text-sm font-semibold ${path === pathname ? 'bg-[#12354a] text-white' : 'bg-white/70 text-[#12354a] hover:bg-white'}`}>{label}</a></li>)}</ul></nav>
+    <slot />
+    <section class="atlas-panel p-6 sm:p-8" aria-labelledby="nigeria-disclaimer"><p class="atlas-eyebrow">Scope and reliance</p><h2 id="nigeria-disclaimer" class="atlas-title mt-2 text-3xl font-semibold">Use this intelligence as a diligence starting point</h2><p class="mt-4 max-w-4xl text-sm leading-7 text-[#526875]">Licence information reflects the supplied NCC July 2026 dataset. Inclusion does not constitute endorsement, confirmation of current operator connectivity, active billing capability, commercial performance, settlement reliability, international remittance capability, product quality, or compliance performance. Verify current status directly with the NCC and the company.</p><p class="mt-3 max-w-4xl text-sm leading-7 text-[#526875]">This material is provided for market research and industry information. It is not legal, tax, regulatory or investment advice.</p></section>
+  </div>
+</BaseLayout>

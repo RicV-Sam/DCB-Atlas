@@ -1,0 +1,27 @@
+{
+  "source": "Nigerian Communications Commission individual licence list, July 2026 CSV supplied for this implementation.",
+  "sourceReferenceDate": "2026-07-21",
+  "expiresSoonWindowDays": 180,
+  "sourceRowCount": 376,
+  "relevantRowCount": 376,
+  "renderedRecordCount": 376,
+  "groupedCompanyCount": 368,
+  "skippedRecordCount": 0,
+  "skippedReasons": [],
+  "malformedDateCount": 0,
+  "unknownStatusCount": 0,
+  "categoryCounts": {
+    "A2P": 2,
+    "VAS Aggregator": 40,
+    "Value Added Services CCS": 18,
+    "Value Added Services CDS": 2,
+    "Value Added Services SCN": 304,
+    "Value Added Services SNS": 10
+  },
+  "statusCounts": {
+    "active": 350,
+    "expires-soon": 26,
+    "expired": 0,
+    "unknown": 0
+  }
+}

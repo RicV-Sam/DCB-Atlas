@@ -11,14 +11,16 @@
     "studio": "sanity dev",
     "studio:deploy": "sanity deploy",
     "generate:data": "node ./scripts/generate-countries.mjs",
+    "generate:nigeria-data": "node ./scripts/generate-nigeria-licensees.mjs",
     "analyze:drift": "node ./scripts/analyze-drift.mjs",
     "generate:weekly-post": "node ./scripts/generate-weekly-post.mjs",
     "discover:news": "node ./scripts/discover-news.mjs",
     "check:jobs": "node ./scripts/check-jobs.mjs",
     "check:routes": "node ./scripts/check-routes.mjs",
+    "check:types": "astro check",
     "test": "vitest run",
     "lint": "eslint .",
-    "validate": "npm run lint && npm run test && npm run build && npm run check:routes"
+    "validate": "npm run lint && npm run check:types && npm run test && npm run build && npm run check:routes"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.1",
@@ -31,6 +33,7 @@
     "react-router-dom": "^7.18.1"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.9",
     "@eslint/js": "^9.39.4",
     "@sanity/vision": "^4.22.0",
     "@tailwindcss/vite": "^4.2.2",
@@ -45,6 +48,7 @@
     "sharp": "^0.34.5",
     "styled-components": "^6.4.3",
     "tailwindcss": "^4.2.2",
+    "typescript": "^6.0.3",
     "vite": "^8.0.4",
     "vitest": "^3.2.7",
     "world-countries": "^5.1.0"

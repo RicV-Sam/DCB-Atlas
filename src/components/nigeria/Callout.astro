@@ -1,0 +1,15 @@
+---
+const { label = 'Important', tone = 'important' } = Astro.props
+const tones = {
+  important: 'border-[#a87b36]/35 bg-[#f6ecd9] text-[#66502f]',
+  verification: 'border-[#2d6c7a]/30 bg-[#e4f0f1] text-[#244f59]',
+  risk: 'border-[#9a4a3c]/30 bg-[#f7e7e2] text-[#71372e]',
+  regulatory: 'border-[#4d6682]/30 bg-[#e9edf3] text-[#33485f]',
+  checklist: 'border-[#2d7a57]/30 bg-[#e2f2e9] text-[#1e6546]',
+}
+const toneClass = typeof tone === 'string' && tone in tones ? tones[tone as keyof typeof tones] : tones.important
+---
+<aside class={`my-7 rounded-[24px] border p-5 sm:p-6 ${toneClass}`}>
+  <p class="text-xs font-bold uppercase tracking-[.16em]">{label}</p>
+  <div class="mt-2 text-sm leading-7 sm:text-base"><slot /></div>
+</aside>

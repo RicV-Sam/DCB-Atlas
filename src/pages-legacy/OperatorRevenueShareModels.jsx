@@ -292,6 +292,9 @@ export function OperatorRevenueShareModelsPage() {
                 <Link className="font-semibold text-white" to="/resources/dcb-vs-card-payments-vs-wallets">
                   DCB vs Cards vs Wallets
                 </Link>
+                <Link className="font-semibold text-white" to="/markets/nigeria/contracts-payments">
+                  Nigeria contracts and settlement
+                </Link>
               </div>
             </div>
             <div className="rounded-[24px] border border-[#12354a]/10 bg-white/70 p-5 text-sm leading-7 text-[#35505f]">

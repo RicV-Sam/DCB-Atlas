@@ -1,0 +1,75 @@
+---
+import Callout from '../../../components/nigeria/Callout.astro'
+import MarketFigure from '../../../components/nigeria/MarketFigure.astro'
+import NigeriaPage from '../../../components/nigeria/NigeriaPage.astro'
+import summary from '../../../data/nigeria-licence-summary.json'
+import { withBase } from '../../../utils/site'
+
+const title = 'Nigeria Direct Carrier Billing and VAS Market'
+const description = 'Flagship intelligence on Nigeria direct carrier billing, NCC VAS licensing, operators, local content providers, aggregators, contracts, settlements and partner diligence.'
+const childPages = [
+  ['How the model works', 'Map the content owner, Nigerian licensee, aggregator, operator and subscriber chain.', '/markets/nigeria/how-it-works/'],
+  ['NCC licensing guide', 'Understand the categories, dates, renewal checks and legal-entity verification.', '/markets/nigeria/ncc-licensing/'],
+  ['VAS company directory', `Search and filter ${summary.renderedRecordCount} supplied NCC licence records without implied endorsement.`, '/markets/nigeria/vas-companies/'],
+  ['Choosing a partner', 'Use the weighted scorecard, evidence gate, disqualifiers and RFI checklist.', '/markets/nigeria/choosing-a-partner/'],
+  ['Contracts and payments', 'Define the revenue waterfall, reporting, tax, remittance and payment longstop.', '/markets/nigeria/contracts-payments/'],
+  ['Market-entry checklist', 'Run a controlled 16-step path from service scope through the first paid cycle.', '/markets/nigeria/market-entry-checklist/'],
+]
+---
+<NigeriaPage title={title} description={description} pathname="/markets/nigeria/" lead="A practical, evidence-aware guide to entering Nigeria’s regulated mobile VAS and carrier-billing ecosystem—from the local content-provider model and NCC licensing to operator verification, consent, reconciliation and cash settlement.">
+  <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Key market facts">
+    <div class="atlas-panel p-5"><p class="atlas-eyebrow">All NCC data</p><p class="atlas-title mt-2 text-4xl font-semibold">1,259</p><p class="mt-2 text-sm text-[#526875]">licence records across 63 supplied categories</p></div>
+    <div class="atlas-panel p-5"><p class="atlas-eyebrow">Relevant subset</p><p class="atlas-title mt-2 text-4xl font-semibold">376</p><p class="mt-2 text-sm text-[#526875]">VAS/DCB-relevant licence records</p></div>
+    <div class="atlas-panel p-5"><p class="atlas-eyebrow">Legal names</p><p class="atlas-title mt-2 text-4xl font-semibold">368</p><p class="mt-2 text-sm text-[#526875]">distinct companies in the relevant subset</p></div>
+    <div class="atlas-panel p-5"><p class="atlas-eyebrow">Operator routes</p><p class="atlas-title mt-2 text-4xl font-semibold">4</p><p class="mt-2 text-sm text-[#526875]">major networks to verify separately</p></div>
+  </section>
+
+  <div class="grid gap-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:items-start">
+    <aside class="atlas-panel p-5 xl:sticky xl:top-6"><p class="atlas-eyebrow">On this page</p><nav class="mt-4" aria-label="On this page"><ol class="space-y-3 text-sm font-semibold text-[#12354a]"><li><a href="#takeaways">Key takeaways</a></li><li><a href="#ecosystem">Ecosystem</a></li><li><a href="#operators">Operators</a></li><li><a href="#licensing">NCC licensing</a></li><li><a href="#entry">Market entry</a></li><li><a href="#billing">Billing and settlement</a></li><li><a href="#risks">Commercial risks</a></li><li><a href="#methodology">Methodology</a></li></ol></nav></aside>
+    <article class="atlas-panel px-6 py-8 sm:px-8 lg:px-10">
+      <div class="atlas-prose">
+        <h2 id="takeaways">Key takeaways for international market entrants</h2>
+        <p>Nigeria offers major mobile reach, but it is not normally a simple operator integration. An international content owner commonly works through a Nigerian company holding the relevant content-service licence, which then obtains charging and operator connectivity through a licensed VAS aggregator. The exact chain can be longer and may contain sub-aggregators.</p>
+        <ul><li>A licence establishes only that a legal entity appears in the supplied NCC category and date fields.</li><li>Every claimed MTN Nigeria, Airtel Nigeria, Globacom and T2 route needs separate documentary and live testing.</li><li>A service also needs the appropriate tariff, shortcode or channel, messages and customer journey approved before launch.</li><li>The decision metric is reconciled cash received after deductions and delay—not the headline share or registered subscriber count.</li><li>Scale only after a complete billing-to-cash cycle has been tested, reconciled and paid.</li></ul>
+        <Callout label="Verification required" tone="verification"><p>Do not treat directory inclusion as evidence of a current operator contract, live recurring billing, settlement quality or the ability to remit funds internationally.</p></Callout>
+
+        <h2 id="ecosystem">How the ecosystem fits together</h2>
+        <p>The NCC framework separates mobile network operators, VAS aggregators, content and application service providers, and developers or content owners. The licensed Nigerian content provider can become the regulated, customer-facing entity; the aggregator commonly supplies the technical and contractual route into each operator; and the operator controls network charging and collection from the subscriber.</p>
+        <p>The international content owner may supply the service, intellectual property, platform, brand and acquisition expertise. Contracts must still allocate ownership and operational responsibility explicitly, including service approvals, consent evidence, customer messages, complaints, refunds, shortcode or keyword rights, subscriber records and accrued revenue.</p>
+        <p><a href={withBase('/markets/nigeria/how-it-works/')}>See the complete Nigeria VAS/DCB operating model</a> or review the global primer on <a href={withBase('/resources/how-direct-carrier-billing-works/')}>how direct carrier billing works</a>.</p>
+
+        <h2 id="operators">The four principal mobile operator routes</h2>
+        <p>MTN Nigeria, Airtel Nigeria, Globacom and Emerging Markets Telecommunication Services—historically 9mobile and now trading as T2—must be treated as four distinct commercial routes. Network scale does not prove that a proposed partner has access to a particular billing product or tariff.</p>
+        <MarketFigure src="/assets/markets/nigeria/nigeria-operator-internet-2024.png" width={1440} height={810} alt="Nigerian operator internet subscriber comparison" caption="Active mobile-internet subscriptions by operator, December 2024, as reproduced in the supplied report from NCC performance data. The chart provides market context, not evidence of DCB availability." />
+        <div class="atlas-table-wrap"><table class="atlas-table"><thead><tr><th>Operator</th><th>What to verify</th></tr></thead><tbody><tr><td>MTN Nigeria</td><td>Direct or indirect route, recurring billing, tariff and campaign approval, reporting and settlement cycle.</td></tr><tr><td>Airtel Nigeria</td><td>Subscription flow, billing retries, transaction fields, partner references and payment timetable.</td></tr><tr><td>Globacom</td><td>Current live charging, report accuracy, payment ageing and operational escalation.</td></tr><tr><td>T2 / EMTS</td><td>Current platform arrangements, route viability, service scope and live test evidence.</td></tr></tbody></table></div>
+
+        <h2 id="licensing">The NCC licensing model</h2>
+        <p>The relevant dataset contains 304 Value Added Services SCN records and 40 VAS Aggregator records, plus call-centre, special-numbering, call-directory and A2P categories. Value Added Services SCN is the core pool for potential licensed content-provider partners; VAS Aggregator is the core pool for the concentration and connectivity layer. Neither label independently proves that a service is approved or commercially live.</p>
+        <p>The underlying full file contains 1,259 rows, 1,044 distinct company names and 63 categories. These figures resolve an inconsistency inside the narrative sources, which also state 1,048 names and 66 categories in one summary; the CSV has been treated as authoritative.</p>
+        <p><a href={withBase('/markets/nigeria/ncc-licensing/')}>Read the category-by-category licensing guide</a> and <a href={withBase('/markets/nigeria/vas-companies/')}>search the factual licence directory</a>.</p>
+
+        <h2 id="entry">Common international market-entry structures</h2>
+        <p>A foreign business may partner with a locally licensed content provider because that entity can participate in approvals, contract locally, manage consumer-care obligations and receive Nigerian settlements. The local CP may have a direct aggregator agreement, use a sub-aggregator, or—in some cases—have a different route. The chain must be disclosed operator by operator.</p>
+        <p>Before engineering begins, verify the exact contracting entity against the NCC record; obtain redacted upstream evidence; run live subscription, renewal, cancellation and refund tests; agree daily transaction reporting; and establish a documented route for tax evidence and offshore payment.</p>
+        <Callout label="Practical checklist" tone="checklist"><p>Start with one operator, one service, one tariff and capped traffic. Add another route only after the first operator statement, local reconciliation, overseas payment and withholding-tax evidence have been checked.</p></Callout>
+
+        <h2 id="billing">Billing, reporting and settlement</h2>
+        <p>Prepaid subscriber registrations do not equal successful collections. Reporting must distinguish entitlements, billable subscribers, charge attempts, successful and partial charges, retries, reversals, refunds, cancellations and cash collected. Daily transaction-level data should reconcile to the upstream operator statement and the content owner’s invoice.</p>
+        <p>A nominal 30-day term can be much longer where the clock begins only after operator payment and final reconciliation. Contracts therefore need dated reporting and dispute stages, payment of undisputed sums, a hard longstop, audit access, exchange-rate rules, withholding-tax certificates and proof of the remittance route.</p>
+        <p><a href={withBase('/markets/nigeria/contracts-payments/')}>Work through the Nigeria contract and settlement guide</a>.</p>
+
+        <h2 id="risks">Risks that should stop a launch</h2>
+        <ul><li>The contracting legal entity does not match the licence holder.</li><li>The upstream aggregator or direct/indirect route is concealed.</li><li>No service, tariff, shortcode or customer-journey approval can be produced.</li><li>Consent cannot be evidenced at subscriber and transaction level.</li><li>Reports contain only dashboard totals or omit operator transaction identifiers.</li><li>Undefined deductions or open-ended pay-when-paid language remain in the contract.</li><li>International remittance and tax certificates have not been demonstrated.</li></ul>
+        <p>Use the <a href={withBase('/markets/nigeria/choosing-a-partner/')}>weighted partner-selection guide</a> before creating a shortlist.</p>
+
+        <h2 id="methodology">Methodology and source note</h2>
+        <p>The directory is derived from the Nigerian Communications Commission individual licence list, July 2026 CSV supplied for this implementation. Dates are parsed day-first and status is fixed as at 21 July 2026, with “expires soon” covering the next 180 days. The original CSVs are preserved unchanged. No rows were skipped and no malformed dates were found.</p>
+        <p>Public licence data can change; renewals may not appear immediately; companies can hold more than one licence; and group branding can differ from the licensed legal entity. Commercial terms and connectivity are normally confidential and require direct evidence.</p>
+        <h3>Primary public source notes</h3>
+        <ul><li><a href="https://ncc.gov.ng/sites/default/files/2026-07/Indvd_licensee_list.csv" rel="external">NCC individual licensee dataset, July 2026</a></li><li><a href="https://ncc.gov.ng/sites/default/files/2024-12/Licensing-License_Framework_For_Value_Added_Services.pdf" rel="external">NCC Licensing Framework for Value Added Services</a></li><li><a href="https://ncc.gov.ng/sites/default/files/2024-11/Documents/Licensing-Framework_For_VAS_Aggregator.pdf" rel="external">NCC Licensing Framework for VAS Aggregators</a></li><li><a href="https://consumer.ncc.gov.ng/articles/113-understanding-value-added-services-vas-in-nigerias-telecom-industry" rel="external">NCC consumer guide to value-added services</a></li><li><a href="https://ncc.gov.ng/sites/default/files/2025-11/2024-Year-End-Performance-Report.pdf" rel="external">NCC 2024 subscriber/network performance report</a></li><li><a href="https://ndpc.gov.ng/Files/Nigeria_Data_Protection_Act_2023.pdf" rel="external">Nigeria Data Protection Act 2023</a></li></ul>
+      </div>
+    </article>
+  </div>
+
+  <section aria-labelledby="nigeria-guides"><p class="atlas-eyebrow">Continue the research</p><h2 id="nigeria-guides" class="atlas-title mt-2 text-4xl font-semibold">Nigeria market intelligence guides</h2><div class="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">{childPages.map(([name, text, path]) => <article class="atlas-panel p-6"><h3 class="atlas-title text-2xl font-semibold">{name}</h3><p class="mt-3 text-sm leading-7 text-[#526875]">{text}</p><a class="atlas-button-secondary mt-5" href={withBase(path)}>Open guide</a></article>)}</div></section>
+</NigeriaPage>

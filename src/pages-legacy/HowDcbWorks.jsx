@@ -361,6 +361,9 @@ export function HowDcbWorksPage() {
                 >
                   Operator Revenue Share
                 </Link>
+                <Link className="font-semibold text-white" to="/markets/nigeria">
+                  Nigeria market intelligence
+                </Link>
                 <Link className="font-semibold text-white" to="/glossary/direct-carrier-billing">
                   DCB glossary
                 </Link>

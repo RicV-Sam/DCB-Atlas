@@ -1,0 +1,37 @@
+---
+import Callout from '../../../components/nigeria/Callout.astro'
+import MarketFigure from '../../../components/nigeria/MarketFigure.astro'
+import NigeriaPage from '../../../components/nigeria/NigeriaPage.astro'
+import summary from '../../../data/nigeria-licence-summary.json'
+import { withBase } from '../../../utils/site'
+const title = 'NCC Licensing for Nigerian VAS and Direct Carrier Billing'
+const description = 'Understand Nigeria NCC licence categories relevant to VAS and DCB, date and renewal checks, licensed content-provider structures and legal-entity verification.'
+---
+<NigeriaPage title={title} description={description} pathname="/markets/nigeria/ncc-licensing/" type="Article" lead="Interpret the supplied NCC categories carefully, verify dates and legal entities, and separate regulatory listing from operator access, service approval and commercial performance.">
+  <article class="atlas-panel px-6 py-8 sm:px-8 lg:px-10"><div class="atlas-prose">
+    <Callout label="Verification required" tone="verification"><p><strong>Licence information reflects the supplied NCC July 2026 dataset.</strong> The presence of a company in the dataset does not constitute endorsement, confirmation of current operator connectivity or proof of commercial performance. Users must verify current status directly with the NCC and the company.</p></Callout>
+    <h2 id="categories">Relevant licence categories in the supplied data</h2>
+    <div class="atlas-table-wrap"><table class="atlas-table"><thead><tr><th>Category</th><th>Records</th><th>Practical interpretation</th><th>What it does not prove</th></tr></thead><tbody>{Object.entries(summary.categoryCounts).map(([category, count]) => <tr><td>{category}</td><td>{count}</td><td>{category === 'VAS Aggregator' ? 'Concentration and operator-connectivity layer for content providers.' : category === 'Value Added Services SCN' ? 'Content service using short code or premium-rated service; core potential CP pool.' : category === 'Value Added Services CCS' ? 'Call-centre service capability.' : category === 'Value Added Services SNS' ? 'Special-numbering service scope.' : category === 'Value Added Services CDS' ? 'Call-directory service scope.' : 'Application-to-person messaging scope.'}</td><td>Live recurring billing, named-MNO contracts, approvals, settlement or suitability.</td></tr>)}</tbody></table></div>
+    <MarketFigure src="/assets/markets/nigeria/nigeria-vas-licence-counts.png" width={1620} height={864} alt="Count of relevant Nigerian NCC VAS licence categories" caption="Counts of the six VAS/DCB-relevant categories in the supplied July 2026 NCC dataset. Category count is not a measure of active commercial supply." />
+
+    <h2 id="content-provider">The licensed content-provider model</h2>
+    <p>An overseas content owner may supply the product, platform, rights and acquisition expertise while a Nigerian legal entity holding a relevant content-service licence acts as the regulated local provider. The local entity may participate in approvals, contract with an aggregator, manage customer care and receive local settlements.</p>
+    <p>The arrangement needs a written allocation of service ownership, customer-facing name, tariff and shortcode rights, consent storage, complaints, refunds, subscriber data, accrued revenue and liability. The content provider still needs a proven route through a VAS aggregator or other valid operator arrangement.</p>
+
+    <h2 id="aggregator">The aggregator model</h2>
+    <p>The VAS Aggregator category identifies the regulatory pool for the concentration/connectivity layer. A listed aggregator is not automatically live on every operator or billing product. Ask for redacted upstream evidence, operator-by-operator test services, reports containing upstream transaction identifiers, and recent settlement evidence.</p>
+
+    <h2 id="dates">Commencement, expiry and status logic</h2>
+    <p>The directory preserves the supplied day-first commencement and expiry fields. For deterministic publication, status is assessed against a fixed reference date of <strong>21 July 2026</strong>: expiry before that date is expired; expiry from that date through the next 180 days is expires soon; later expiry is active; and a blank or unparseable expiry is unclear.</p>
+    <MarketFigure src="/assets/markets/nigeria/nigeria-vas-expiry-status.png" width={1440} height={810} alt="Expiry status of relevant Nigerian VAS and DCB licences in the supplied NCC dataset" caption="The supplied report grouped records into a twelve-month renewal-check view. The live directory uses the separately documented 180-day status rule required for this implementation." />
+    <Callout label="Regulatory note" tone="regulatory"><p>A future expiry date in a public file is not a substitute for current confirmation. Renewals, suspensions, corrections or changes of entity may not be reflected immediately.</p></Callout>
+
+    <h2 id="entity">Verify the legal and contracting entity</h2>
+    <ol><li>Obtain the proposed contract party’s full legal name, registration details and current corporate documents.</li><li>Match that exact legal name to the NCC record and category; do not rely on a trading name or group logo.</li><li>Confirm commencement and expiry dates and request current renewal evidence where relevant.</li><li>Confirm that the entity signing the operator or aggregator contract is the same entity represented to you.</li><li>If another group company receives or remits funds, document the legal basis and tax consequences.</li><li>Attach verified licence and upstream evidence to the contract schedule and require notice of changes.</li></ol>
+    <p>The supplied CSV contains no licence-number field, so the public directory correctly displays no invented licence numbers. It also omits the source address field from public application data to minimise unnecessary exposure.</p>
+
+    <h2 id="scope">Licence, approval and connectivity are separate checks</h2>
+    <p>A strong diligence file contains three separate evidence sets: the current regulatory record for the legal entity; the service/tariff/shortcode or customer-journey approvals; and the operator route supporting the intended charging product. None can safely substitute for another.</p>
+    <p><a href={withBase('/markets/nigeria/vas-companies/')}>Search the supplied NCC directory</a>, review <a href={withBase('/markets/nigeria/choosing-a-partner/')}>partner due diligence</a>, or return to the <a href={withBase('/markets/nigeria/')}>Nigeria market hub</a>.</p>
+  </div></article>
+</NigeriaPage>

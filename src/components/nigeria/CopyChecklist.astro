@@ -1,0 +1,18 @@
+---
+const { title = 'Copyable checklist', text, id = 'copy-checklist' } = Astro.props
+---
+<section class="my-8 rounded-[24px] border border-[#12354a]/12 bg-white/80 p-5 sm:p-6">
+  <div class="flex flex-wrap items-center justify-between gap-3"><h3 class="atlas-title text-2xl font-semibold">{title}</h3><button type="button" class="atlas-button-secondary" data-copy-target={id}>Copy checklist</button></div>
+  <textarea id={id} readonly rows="18" class="atlas-input mt-4 min-h-80 resize-y font-mono text-xs leading-6" aria-label={title}>{text}</textarea>
+  <p class="mt-2 text-xs text-[#526875]" data-copy-status={id} aria-live="polite">Select and copy, or use the button.</p>
+</section>
+<script is:inline>
+  document.querySelectorAll('[data-copy-target]').forEach((button) => button.addEventListener('click', async () => {
+    const id = button.getAttribute('data-copy-target')
+    const field = document.getElementById(id)
+    const status = document.querySelector(`[data-copy-status="${id}"]`)
+    if (!(field instanceof HTMLTextAreaElement)) return
+    try { await navigator.clipboard.writeText(field.value); if (status) status.textContent = 'Checklist copied.' }
+    catch { field.select(); if (status) status.textContent = 'The checklist is selected. Press Ctrl+C or Command+C to copy.' }
+  }))
+</script>

@@ -1,0 +1,30 @@
+---
+import Callout from '../../../components/nigeria/Callout.astro'
+import CopyChecklist from '../../../components/nigeria/CopyChecklist.astro'
+import NigeriaPage from '../../../components/nigeria/NigeriaPage.astro'
+import { withBase } from '../../../utils/site'
+const title = 'Nigeria DCB Market Entry Checklist'
+const description = 'A 16-step operational checklist for Nigeria DCB and VAS market entry, from service scope and licence verification through consent, pilot, reconciliation and payment.'
+const steps = [
+  ['Confirm the intended service category', 'Document the product, rights, charging model, tariff range, billing frequency, target users and acquisition channels.'],
+  ['Confirm whether a local licensed content provider is required', 'Map which entity will be the regulated customer-facing provider and approval holder.'],
+  ['Verify the proposed content-provider licence', 'Match the exact legal entity, category and dates to current NCC evidence.'],
+  ['Verify the aggregator relationship', 'Identify every upstream layer and obtain redacted contractual evidence.'],
+  ['Confirm operator-by-operator access', 'Create separate evidence lines for MTN Nigeria, Airtel Nigeria, Globacom and T2.'],
+  ['Confirm tariff and service approval', 'Record the approved service name, category, price, frequency and operator.'],
+  ['Confirm shortcode or customer-journey approval', 'Attach approved shortcode/keyword, messages, landing pages and confirmation flow.'],
+  ['Confirm consent and cancellation design', 'Specify consent evidence, *305#, stop routes, care handling and cancellation precedence.'],
+  ['Agree the reporting schema', 'Require transaction-level operator IDs, results, attempts, reversals, tax and revenue fields.'],
+  ['Agree the reconciliation process', 'Map subscriber and monetary equations to the upstream operator statement.'],
+  ['Agree taxes and remittance', 'Confirm VAT, withholding tax, certificates, currency, exchange-rate source and bank route.'],
+  ['Sign with audit rights and a payment longstop', 'Control deductions, changes, upstream warranties, disputes, exit and accrued payments.'],
+  ['Conduct internal subscription tests', 'Test opt-in, first charge, failed charge, renewal, retry, partial charge, cancellation and refund.'],
+  ['Launch a capped pilot', 'Use one service, tariff and operator with approved traffic and a daily cap.'],
+  ['Complete the first billing-to-cash cycle', 'Reconcile the operator statement, receive overseas payment and obtain tax evidence.'],
+  ['Scale only after successful reconciliation and payment', 'Add an operator or traffic only when the first route meets agreed acceptance criteria.'],
+]
+const checklist = steps.map(([name], index) => `[ ] ${index + 1}. ${name}`).join('\n')
+---
+<NigeriaPage title={title} description={description} pathname="/markets/nigeria/market-entry-checklist/" type="Article" lead="An operational gate sequence for business-development, legal, compliance, finance and engineering teams. Do not let launch momentum bypass evidence or the first paid reconciliation cycle.">
+  <section class="atlas-panel px-6 py-8 sm:px-8 lg:px-10"><div class="atlas-prose"><Callout label="Practical checklist" tone="checklist"><p>Assign an owner, evidence link, decision and completion date to every step. “In progress” is not a launch approval where licensing, consent, billing or payment evidence remains missing.</p></Callout><ol class="!list-none !space-y-5 !pl-0">{steps.map(([name, detail], index) => <li class="rounded-[24px] border border-[#12354a]/10 bg-white/75 p-5"><div class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#12354a] text-sm font-bold text-white">{index + 1}</span><div><h2 class="!mt-0 text-2xl">{name}</h2><p class="!mt-2 text-sm leading-7">{detail}</p></div></div></li>)}</ol><CopyChecklist title="Copy the 16-step gate list" text={checklist} id="market-entry-steps" /><h2>Recommended pilot acceptance criteria</h2><ul><li>All target legal entities and upstream routes verified.</li><li>Approved journey matches the live journey and preserves consent.</li><li>Billing results and transaction identifiers appear in daily reports.</li><li>Cancellation stops access and subsequent charging correctly.</li><li>Operator statement reconciles to transaction data with explained variances.</li><li>Undisputed payment reaches the nominated overseas account by the longstop.</li><li>Withholding-tax and bank/remittance evidence is received.</li><li>Complaint, refund and traffic-quality thresholds remain within the agreed pilot limits.</li></ul><p>Use the <a href={withBase('/markets/nigeria/choosing-a-partner/')}>partner RFI</a> for selection and the <a href={withBase('/markets/nigeria/contracts-payments/')}>contracts and settlement guide</a> before signature.</p></div></section>
+</NigeriaPage>

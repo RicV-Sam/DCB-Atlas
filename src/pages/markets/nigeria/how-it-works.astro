@@ -1,0 +1,43 @@
+---
+import Callout from '../../../components/nigeria/Callout.astro'
+import MarketFigure from '../../../components/nigeria/MarketFigure.astro'
+import NigeriaPage from '../../../components/nigeria/NigeriaPage.astro'
+import { withBase } from '../../../utils/site'
+const title = 'How Direct Carrier Billing and VAS Work in Nigeria'
+const description = 'A detailed guide to Nigeria’s DCB and VAS chain, including licensed content providers, aggregators, operators, consent, charging, retries, cancellation and reconciliation.'
+---
+<NigeriaPage title={title} description={description} pathname="/markets/nigeria/how-it-works/" type="Article" lead="Follow the operational chain from acquisition and content ownership through the licensed Nigerian content provider, aggregator and mobile operator to subscriber charging, support and reconciliation.">
+  <article class="atlas-panel px-6 py-8 sm:px-8 lg:px-10"><div class="atlas-prose">
+    <h2 id="chain">The common Nigerian partnership chain</h2>
+    <p>A frequent structure is <strong>international content owner → licensed Nigerian content provider → licensed VAS aggregator → mobile operator → subscriber</strong>. This is a model, not a guarantee: a content provider can use a sub-aggregator, multiple technical vendors or different routes by operator. Each layer can change approval ownership, data visibility, deductions and settlement timing.</p>
+    <MarketFigure src="/assets/markets/nigeria/nigeria-dcb-value-chain.png" width={1668} height={557} alt="Nigeria DCB and VAS value chain showing content owner, licensed content provider, aggregator, mobile operator and subscriber" caption="Common Nigeria DCB/VAS partnership chain from the supplied report. Real implementations may add sub-aggregators or other technical layers." />
+    <Callout label="Regulatory note" tone="regulatory"><p>A content-provider licence supports the legal service-provider layer. It is not evidence of live operator connectivity or approval for a particular product, tariff, frequency or customer journey.</p></Callout>
+
+    <h2 id="roles">Roles across the ecosystem</h2>
+    <div class="atlas-table-wrap"><table class="atlas-table"><thead><tr><th>Participant</th><th>Typical contribution</th><th>Evidence to request</th></tr></thead><tbody><tr><td>Customer</td><td>Gives informed consent, receives service and pays through prepaid airtime or postpaid bill.</td><td>Clear price/frequency, confirmation, cancellation and support path.</td></tr><tr><td>Advertiser or acquisition source</td><td>Introduces the service through approved media and domains.</td><td>Approved creatives, domain list, click and landing-page evidence.</td></tr><tr><td>Content owner</td><td>Provides product, rights, platform, brand and commercial oversight.</td><td>Rights chain, service specification and technical controls.</td></tr><tr><td>Licensed Nigerian content provider</td><td>Can act as local regulated provider, approval holder, support owner and settlement recipient.</td><td>Exact NCC entity, approvals, support process and contract rights.</td></tr><tr><td>VAS aggregator</td><td>Concentrates content-provider traffic and supplies operator interfaces, charging and reports.</td><td>NCC record, upstream route, live tests and operator statements.</td></tr><tr><td>Mobile operator</td><td>Controls subscriber identity, charging, service rules and collection.</td><td>Operator-specific tariff, flow, retry and settlement confirmation.</td></tr><tr><td>Billing/collection platform</td><td>Executes charge attempts, status callbacks, renewals and reversals.</td><td>Transaction IDs, idempotency, result codes and audit logs.</td></tr><tr><td>Customer care</td><td>Handles enquiries, cancellations, complaints and refunds.</td><td>SLA, scripts, case IDs, escalation and refund linkage.</td></tr><tr><td>NCC</td><td>Licenses participants and sets regulatory/consumer expectations.</td><td>Current licence and applicable framework or approval.</td></tr></tbody></table></div>
+
+    <h2 id="access">Direct and indirect operator access</h2>
+    <p>“Direct” should mean that the contracting party itself holds the relevant operator agreement and receives the corresponding reports and settlements. “Indirect” means another aggregator or intermediary sits upstream. Indirect access can still be workable, but the added layer may reduce transparency, change revenue share, extend the cash cycle and complicate incident control.</p>
+    <p>Require a dated matrix for MTN Nigeria, Airtel Nigeria, Globacom and T2 showing the upstream entity, direct/indirect status, live service type, approved tariff, subscription flow, reporting frequency, last settlement and launch lead time. Test every target route independently.</p>
+
+    <h2 id="approval">From tariff approval to activation</h2>
+    <ol><li>The service scope, customer-facing provider and operator route are agreed.</li><li>The relevant service name, category, price, billing frequency, shortcode/channel, messages and customer journey are submitted or confirmed through the applicable process.</li><li>Approved acquisition pages and messages state product, price, frequency and cancellation clearly.</li><li>The subscriber gives explicit confirmation through SMS, OTP/PIN, USSD, an operator-owned flow or another approved mechanism.</li><li>The platform creates a subscription or purchase record and attempts the permitted charge.</li><li>Successful payment activates entitlement; a failed charge follows the documented retry or access rule.</li></ol>
+
+    <h2 id="consent">Consent, subscription and cancellation</h2>
+    <p>Consent evidence should capture a protected subscriber identifier, service and tariff, billing frequency, landing-page or flow version, timestamp, confirmation event, transaction or intention ID and source campaign. Marketing consent, data-processing permission and consent to recurring charging are distinct controls.</p>
+    <p>NCC consumer guidance highlights consent, price transparency, subscription control and complaint handling. The harmonised <strong>*305#</strong> facility allows subscribers to view and deactivate VAS subscriptions. The partner’s own stop, portal and care routes should remain clear and reliable.</p>
+    <Callout label="Important" tone="important"><p>Cancellation must take precedence over later retries. A cancelled subscriber should not be recharged because an earlier retry job remained queued.</p></Callout>
+
+    <h2 id="billing">Renewals, retries and partial charging</h2>
+    <p>In a prepaid market, insufficient airtime can separate an “active” entitlement from a paying subscriber. The operating specification should define the renewal schedule, number and timing of retries, retry window, duplicate prevention, partial-charge or fallback rules, access after failure and the point of involuntary churn.</p>
+    <p>Partial charging must be explicitly approved and reported. The report should show the intended tariff, collected amount, resulting entitlement and associated transaction IDs. Aggressive retries may lift short-term collection while increasing complaints and regulatory exposure.</p>
+
+    <h2 id="care">Customer care and complaints</h2>
+    <p>The contract must name the customer-facing provider and allocate first-line support, operator escalation, cancellation, refunds and regulator responses. Every complaint should link to the subscription, consent record, billing transactions, campaign source, cancellation state and refund outcome.</p>
+
+    <h2 id="reporting">Reporting and reconciliation</h2>
+    <p>Daily data should include operator, service identifier, subscription/intention ID, aggregator and operator transaction IDs, charge type, tariff, attempt number, result code, timestamp, reversal link, tax basis and revenue components. Dashboard totals alone cannot prove the billing chain.</p>
+    <p>The monthly subscriber equation should reconcile opening active base + activations − voluntary cancellations − involuntary churn = closing base. The monetary equation should reconcile successful charge value − reversals/refunds = gross collected billing, then map every agreed deduction to the upstream statement.</p>
+    <p>Continue with <a href={withBase('/markets/nigeria/contracts-payments/')}>contracts, revenue share and settlement</a>, or return to the <a href={withBase('/markets/nigeria/')}>Nigeria market overview</a>.</p>
+  </div></article>
+</NigeriaPage>
