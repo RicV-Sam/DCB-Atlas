@@ -1,48 +1,9 @@
 ---
 import Callout from '../../../components/nigeria/Callout.astro'
-import CopyChecklist from '../../../components/nigeria/CopyChecklist.astro'
 import NigeriaPage from '../../../components/nigeria/NigeriaPage.astro'
 import { withBase } from '../../../utils/site'
 const title = 'How to Choose a VAS or DCB Partner in Nigeria'
-const description = 'A practical Nigeria VAS and DCB partner due-diligence guide with weighted scorecard, evidence gate, automatic disqualifiers and a copyable RFI checklist.'
-const rfi = `NIGERIA VAS/DCB PARTNER RFI
-
-LEGAL AND REGULATORY
-[ ] Full legal contracting entity and registration documents
-[ ] Exact NCC licence category and current renewal evidence
-[ ] Confirmation that contracting entity matches licence holder
-[ ] Data-protection roles, policies and incident procedure
-
-OPERATOR ACCESS AND APPROVALS
-[ ] Operator matrix for MTN Nigeria, Airtel Nigeria, Globacom and T2
-[ ] Direct or indirect route and named upstream aggregator for each
-[ ] Redacted upstream contract evidence and last settlement date
-[ ] Approved service, tariff, frequency, shortcode/channel and messages
-[ ] Live subscription, first charge, renewal and cancellation tests
-
-REPORTING AND TECHNICAL
-[ ] Sample daily transaction-level export with upstream IDs
-[ ] Sample monthly operator-statement reconciliation
-[ ] Retry, partial-charge, refund and cancellation rules
-[ ] API security, idempotency, logs, resilience and incident escalation
-[ ] Consent evidence schema and retention policy
-
-COMMERCIAL AND PAYMENT
-[ ] Complete revenue waterfall and calculation basis
-[ ] Every permitted deduction and change-control rule
-[ ] Statement, dispute, invoice, payment and hard-longstop dates
-[ ] Recent redacted settlement and onward-payment evidence
-[ ] Currency, exchange-rate source, bank fees and remittance route
-[ ] VAT and withholding-tax treatment and certificate process
-[ ] Aged receivables and operator payment-delay history
-
-OPERATIONS AND EXIT
-[ ] Two current references, including an international content owner if possible
-[ ] Customer-care ownership, SLAs, refunds and operator escalation
-[ ] Approved acquisition sources, domains, affiliate and redirect controls
-[ ] Audit rights and access to upstream statements
-[ ] Subscriber, shortcode, data and accrued-revenue ownership
-[ ] Suspension, migration, final reconciliation and termination plan`
+const description = 'A practical Nigeria VAS and DCB partner due-diligence guide with a weighted scorecard, evidence gate and automatic disqualifiers.'
 ---
 <NigeriaPage title={title} description={description} pathname="/markets/nigeria/choosing-a-partner/" type="Article" lead="Choose on evidence, control and actual cash yield. A high headline share cannot compensate for an unverifiable route, weak consent records, unauditable reporting or unreliable settlement.">
   <article class="atlas-panel px-6 py-8 sm:px-8 lg:px-10"><div class="atlas-prose">
@@ -60,7 +21,6 @@ OPERATIONS AND EXIT
 
     <h2 id="disqualifiers">Automatic disqualifiers</h2><ul><li>Unverifiable licence or mismatched contracting entity.</li><li>Refusal to identify the upstream aggregator or direct/indirect route.</li><li>No transaction-level reporting, upstream IDs or audit rights.</li><li>Unlimited pass-through deductions or penalties unrelated to fault.</li><li>Pay-when-paid with no hard longstop.</li><li>No subscriber-level consent evidence or reliable cancellation.</li><li>Unverified international settlement and tax evidence.</li><li>Unilateral revenue-share, tariff or deduction changes.</li><li>Unrestricted affiliate traffic, domains or redirect chains.</li></ul>
 
-    <CopyChecklist title="Nigeria partner RFI checklist" text={rfi} id="nigeria-rfi" />
     <p>Use the <a href={withBase('/markets/nigeria/vas-companies/')}>NCC directory</a> to create a regulatory longlist, then follow the <a href={withBase('/markets/nigeria/market-entry-checklist/')}>market-entry checklist</a> through a controlled pilot.</p>
   </div></article>
 </NigeriaPage>
