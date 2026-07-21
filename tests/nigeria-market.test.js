@@ -57,4 +57,11 @@ describe('Nigeria route sources', () => {
     const dynamic = await readFile(new URL('../src/pages/markets/[slug].astro', import.meta.url), 'utf8')
     expect(dynamic).toContain("market.slug !== 'nigeria'")
   })
+
+  it('directs directory users to the NCC for current licence information', async () => {
+    const directory = await readFile(new URL('../src/pages/markets/nigeria/vas-companies.astro', import.meta.url), 'utf8')
+    expect(directory).toContain('https://ncc.gov.ng/')
+    expect(directory).toContain('most up-to-date licence information')
+    expect(directory).toContain('not a live register')
+  })
 })
