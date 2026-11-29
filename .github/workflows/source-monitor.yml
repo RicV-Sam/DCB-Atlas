@@ -3,12 +3,12 @@ name: News and jobs source monitor
 on:
   schedule:
     - cron: '15 6 * * *'
-    - cron: '45 6 * * 1'
+    - cron: '45 6 * * MON'
   workflow_dispatch:
 
 jobs:
   news:
-    if: github.event.schedule != '45 6 * * 1'
+    if: github.event.schedule != '45 6 * * MON'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +29,7 @@ jobs:
           path: data/health/news-sources.json
 
   jobs:
-    if: github.event.schedule == '45 6 * * 1' || github.event_name == 'workflow_dispatch'
+    if: github.event.schedule == '45 6 * * MON' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
